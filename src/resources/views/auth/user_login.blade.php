@@ -4,7 +4,6 @@
 <head>
     @include('components.head')
     <link href="{{ asset('css/login.css') }}" rel="stylesheet">
-
 </head>
 
 <body>
@@ -12,7 +11,7 @@
         <div class="login-card">
             <div class="login-header">
                 <h2>Selamat Datang</h2>
-                <p>Sign in to your account</p>
+                <p>Masuk ke akun Anda</p>
             </div>
 
             <form class="login-form" id="loginForm" novalidate>
@@ -37,7 +36,7 @@
                     <span class="error-message" id="passwordError"></span>
                 </div>
 
-                <div class="form-options">
+                <!-- <div class="form-options">
                     <label class="remember-wrapper">
                         <input type="checkbox" id="remember" name="remember">
                         <span class="checkbox-label">
@@ -46,7 +45,7 @@
                         </span>
                     </label>
                     <a href="#" class="forgot-password">Forgot password?</a>
-                </div>
+                </div> -->
 
                 <button type="submit" class="login-btn btn">
                     <span class="btn-text">Sign In</span>
@@ -59,7 +58,7 @@
             </div>
 
             <div class="signup-link">
-                <p>Don't have an account? <a href="{{ route('register.store') }}">Daftar</a></p>
+                <p>Belum mempunyai akun ? <a href="{{ route('register.store') }}">Daftar</a></p>
             </div>
 
             <div class="success-message" id="successMessage">

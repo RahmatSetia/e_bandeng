@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
-use App\Http\Controllers\UserAuthController;
+use App\Http\Controllers\Auth\UserAuthController;
 use Illuminate\Support\Facades\Route;
 
 
