@@ -1,0 +1,46 @@
+services:
+  app:
+    build:
+      context: ./docker/php
+    container_name: e_bandeng
+    volumes:
+      - ./src:/var/www/html
+    networks:
+      - laravel_net
+    depends_on:
+      - db
+
+  webserver:
+    image: nginx:alpine
+    container_name: nginx_server
+    ports:
+      - "8081:80"
+    volumes:
+      - ./src:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    networks:
+      - laravel_net
+    depends_on:
+      - app
+
+  db:
+    image: mysql:8.0
+    container_name: db_bandeng
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: laravel
+      MYSQL_USER: laravel
+      MYSQL_PASSWORD: laravel
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - laravel_net
+
+networks:
+  laravel_net:
+
+volumes:
+  db_data:

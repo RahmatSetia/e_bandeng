@@ -1,0 +1,27 @@
+body {
+    background-color: #EDEDED;
+    color: #4A4A4A;
+}
+
+.dark-mode {
+    background-color: #4A4A4A;
+    color: #EDEDED;
+}
+
+.btn-custom {
+    background-color: #C75B7A;
+    color: white;
+    border-radius: 25px;
+}
+
+.hero {
+    background: url('../resources/images/hero_bandeng.jpg') center/cover no-repeat;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.5);
+    background-blend-mode: darken;
+}
