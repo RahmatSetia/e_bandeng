@@ -5,7 +5,13 @@ body {
 }
 
 .btn-custom {
-    background-color: #6e44ff;
+    background: linear-gradient(to right, #4c66ff, #0087ff);
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
     color: white;
 }
 
@@ -19,4 +25,111 @@ body {
     color: white;
     background-color: rgba(0, 0, 0, 0.5);
     background-blend-mode: darken;
+}
+
+/* navbar */
+/* CSS untuk Opsi 1: Frosted Glass Navbar */
+.navbar-frosted {
+    background: rgba(255, 255, 255, 0.1);
+    /* Latar belakang sangat transparan */
+    backdrop-filter: blur(15px);
+    /* Efek Kaca Buram */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    /* Bayangan lembut */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar-frosted .navbar-brand {
+    color: white !important;
+    font-size: 1.25rem;
+}
+
+.navbar-frosted .nav-link {
+    color: white !important;
+    /* Teks putih */
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar-frosted .nav-link:hover {
+    color: #0087ff !important;
+    /* Biru muda saat hover */
+}
+
+/* Styling Tombol Login/Daftar (Sama seperti tombol Daftar Sekarang) */
+.btn-login-daftar {
+    background: linear-gradient(to right, #4c66ff, #0087ff);
+    border: none;
+    color: white !important;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    font-weight: bold;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    /* Ganti btn-custom di HTML Anda menjadi btn-login-daftar */
+}
+
+/* halaman register */
+.vh-100-custom {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.card-header {
+    background-color: transparent !important;
+    border-bottom: none;
+    color: white;
+    font-weight: 600;
+    font-size: 1.8rem;
+    padding-bottom: 0.5rem;
+}
+
+.form-label {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.form-control {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+}
+
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: none;
+    color: white;
+}
+
+.form-control.is-invalid {
+    border-color: #ffcccc;
+}
+
+.btn-custom:hover {
+    /* Sedikit perubahan gradien saat hover */
+    background: linear-gradient(to right, #0087ff, #4c66ff);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    color: white;
+}
+
+/* 7. Pesan Error */
+.invalid-feedback {
+    color: #ffdddd;
+    /* Warna error yang terang agar terlihat */
 }

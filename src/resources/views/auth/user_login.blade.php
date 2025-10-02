@@ -7,9 +7,9 @@
 </head>
 
 <body>
-    <div class="login-container">
-        <div class="login-card">
-            <div class="login-header">
+    <div class="container">
+        <div class="card">
+            <div class="header">
                 <h2>Selamat Datang</h2>
                 <p>Masuk ke akun Anda</p>
             </div>

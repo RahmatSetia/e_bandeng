@@ -1,4 +1,4 @@
-<nav class="navbar sticky-top navbar-expand-lg bg-light shadow-sm">
+<nav class="navbar sticky-top navbar-expand-lg navbar-frosted">
     <div class="container">
         <a class="navbar-brand fw-bold" href="#">Bandeng Bu Darmono</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">

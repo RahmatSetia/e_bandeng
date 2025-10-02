@@ -3,7 +3,10 @@
 @section('content')
 
 <div>
-    product
+    <div class="container">
+
+        prodct
+    </div>
 </div>
 
 @endsection
