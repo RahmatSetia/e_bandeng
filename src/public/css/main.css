@@ -133,3 +133,73 @@ body {
     color: #ffdddd;
     /* Warna error yang terang agar terlihat */
 }
+
+/* card produk */
+
+/* Styling Card Produk (Frosted Glass) */
+
+.product-card {
+    /* Efek Frosted Glass untuk Card */
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    /* Sedikit blur agar gambar tetap fokus */
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    /* Teks default putih */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    /* Penting untuk gambar */
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    /* Efek melayang saat di-hover */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Styling Gambar Produk */
+.product-img {
+    width: 310px;
+    height: 200px;
+    /* Atur tinggi gambar standar */
+    object-fit: cover;
+    /* Memastikan gambar menutupi area tanpa terdistorsi */
+    border-radius: 12px 12px 0 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Styling Judul dan Harga */
+.product-title {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: white;
+    /* Teks putih */
+    margin-bottom: 0.25rem;
+}
+
+.product-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #4CAF50;
+    /* Warna hijau untuk harga agar menonjol */
+}
+
+/* Styling Tombol Beli */
+.btn-beli {
+    /* Menggunakan gradien Biru-Ungu yang sama dengan tombol Daftar/Login */
+    background: linear-gradient(to right, #4c66ff, #0087ff);
+    border: none;
+    color: white;
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-beli:hover {
+    background: linear-gradient(to right, #0087ff, #4c66ff);
+    box-shadow: 0 0 10px rgba(76, 102, 255, 0.5);
+    color: white;
+}
