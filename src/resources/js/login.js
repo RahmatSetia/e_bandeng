@@ -207,11 +207,11 @@ class LoginForm1 {
         this.submitBtn.classList.add('loading');
         
         try {
-            const email = document.getElementById('email').value;
+            const username = document.getElementById('username').value;
             const password = document.getElementById('password').value;
             
             // Use shared login simulation
-            await FormUtils.simulateLogin(email, password);
+            await FormUtils.simulateLogin(username, password);
             
             // Show success state
             this.showSuccessMessage();

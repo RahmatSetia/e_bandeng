@@ -37,14 +37,14 @@ class RegisterController extends Controller
         // 2. Simpan User Baru ke Database
         $user = User::create([
             'username' => $request->username,
-            'fullname' => $request->fullname,
+            'full_name' => $request->fullname,
             'email' => $request->email,
             'password' => Hash::make($request->password),
             // 'phone' => $request->phone,
             // 'province' => $request->province,
             // 'city' => $request->city,
             // 'address' => $request->address,
-            
+
             // Anda mungkin perlu menambahkan kolom 'role' atau 'is_admin' di sini
         ]);
 

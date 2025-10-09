@@ -38,7 +38,7 @@
             </div>
             <div class="col-md-4">
                 <div class="card h-100 shadow-sm">
-                    <img src="{{ asset('images/produk3.jpg') }}" class="card-img-top" alt="Paket Oleh-Oleh">
+                    <img src="{{ asset('../resources/images/products/PRESTO.jpg') }}" class="card-img-top" alt="Paket Oleh-Oleh">
                     <div class="card-body">
                         <h5 class="card-title">Paket Oleh-Oleh</h5>
                         <p class="card-text">Pilihan hemat untuk keluarga.</p>

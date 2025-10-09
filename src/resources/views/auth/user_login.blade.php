@@ -14,14 +14,16 @@
                 <p>Masuk ke akun Anda</p>
             </div>
 
-            <form class="login-form" id="loginForm" novalidate>
+            <form class="login-form" id="loginForm" novalidate method="post" action="{{ route('login.store') }}">
+                @csrf
+                
                 <div class="form-group">
                     <div class="input-wrapper">
-                        <input type="email" id="email" name="email" required autocomplete="email">
-                        <label for="email">Email Address</label>
+                        <input type="username" id="username" name="username" required autocomplete="username">
+                        <label for="username">Username</label>
                         <span class="focus-border"></span>
                     </div>
-                    <span class="error-message" id="emailError"></span>
+                    <span class="error-message" id="usernameError"></span>
                 </div>
 
                 <div class="form-group">
@@ -65,7 +67,7 @@
                 <div class="success-icon">✓</div>
                 <h3>Login Successful!</h3>
                 <p>Redirecting to your dashboard...</p>
-            </div>
+            </div>            
         </div>
     </div>
 

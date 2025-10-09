@@ -10,7 +10,24 @@
                 <li class="nav-item"><a class="nav-link" href={{ route('products') }}>Produk</a></li>
                 <li class="nav-item"><a class="nav-link" href="#">Tentang Kami</a></li>
                 <li class="nav-item"><a class="nav-link" href="#">Kontak</a></li>
+                @if(Auth::check())
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="user-icon" style="font-size: 1rem; margin-right: 5px;">&#128100;</span>
+                        {{ Auth::user()->username ?? 'User' }}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                        <li>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="dropdown-item">Logout</button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+                @else
                 <li class="nav-item"><a class="btn btn-custom ms-2" href={{ route('login') }}>Login / Daftar</a></li>
+                @endif
             </ul>
         </div>
     </div>
