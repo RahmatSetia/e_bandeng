@@ -16,5 +16,5 @@ Route::post('/logout', [UserAuthController::class, 'destroy'])->name('logout');
 Route::get('/', [HomeController::class, 'home'])->name('home');
 
 Route::get('/products', [ProductController::class, 'index'])->middleware('auth')->name('products');
-
+Route::get('/products/{id}', [ProductController::class, 'show'])->middleware('auth')->name('products.show');
 

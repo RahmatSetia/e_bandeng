@@ -203,3 +203,89 @@ body {
     box-shadow: 0 0 10px rgba(76, 102, 255, 0.5);
     color: white;
 }
+
+/* Styling Halaman Detail Produk (Frosted Glass) */
+
+/* Card Utama Detail Produk */
+.frosted-detail-card {
+    /* Efek Frosted Glass (Sama seperti halaman register) */
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white; 
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Gambar Produk */
+.product-detail-img {
+    border-radius: 10px;
+    object-fit: cover;
+    width: 100%;
+    max-height: 450px; /* Batasi tinggi gambar */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Bagian Detail Teks */
+.product-details {
+    padding-left: 1.5rem;
+}
+
+.product-name {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.product-category {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+}
+
+.product-price-detail {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #4CAF50; /* Warna hijau menonjol untuk harga */
+}
+
+.product-description,
+.product-stock {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Tombol Beli Sekarang (Primary CTA) */
+.btn-beli-sekarang {
+    /* Gradien Biru-Ungu */
+    background: linear-gradient(to right, #4c66ff, #0087ff); 
+    border: none;
+    color: white;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-beli-sekarang:hover {
+    background: linear-gradient(to right, #0087ff, #4c66ff);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    color: white;
+}
+
+/* Tombol Tambah Keranjang (Secondary CTA - Outline) */
+.btn-keranjang {
+    background: transparent;
+    border: 2px solid white; /* Outline putih */
+    color: white;
+    border-radius: 8px;
+    padding: 0.75rem 1.5rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-keranjang:hover {
+    background: white;
+    color: #4c66ff; /* Berubah menjadi warna biru primary saat hover */
+}
