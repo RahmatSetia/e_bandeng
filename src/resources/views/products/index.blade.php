@@ -8,6 +8,10 @@
             <div>
                 <h2>Produk Kami</h2>
             </div>
+            @if ($products->isEmpty())
+                <p>Tidak ada produk tersedia.</p>
+            @endif
+
             @foreach ($products as $product)
             <div class="col-md-3 mb-3">
                 <div class="card product-card" href="">

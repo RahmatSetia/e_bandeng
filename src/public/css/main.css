@@ -213,7 +213,7 @@ body {
     backdrop-filter: blur(10px);
     border-radius: 15px;
     border: 1px solid rgba(255, 255, 255, 0.2);
-    color: white; 
+    color: white;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
 }
 
@@ -222,7 +222,8 @@ body {
     border-radius: 10px;
     object-fit: cover;
     width: 100%;
-    max-height: 450px; /* Batasi tinggi gambar */
+    max-height: 450px;
+    /* Batasi tinggi gambar */
     border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
@@ -246,7 +247,8 @@ body {
 .product-price-detail {
     font-size: 3rem;
     font-weight: 800;
-    color: #4CAF50; /* Warna hijau menonjol untuk harga */
+    color: #4CAF50;
+    /* Warna hijau menonjol untuk harga */
 }
 
 .product-description,
@@ -257,7 +259,7 @@ body {
 /* Tombol Beli Sekarang (Primary CTA) */
 .btn-beli-sekarang {
     /* Gradien Biru-Ungu */
-    background: linear-gradient(to right, #4c66ff, #0087ff); 
+    background: linear-gradient(to right, #4c66ff, #0087ff);
     border: none;
     color: white;
     border-radius: 8px;
@@ -276,7 +278,8 @@ body {
 /* Tombol Tambah Keranjang (Secondary CTA - Outline) */
 .btn-keranjang {
     background: transparent;
-    border: 2px solid white; /* Outline putih */
+    border: 2px solid white;
+    /* Outline putih */
     color: white;
     border-radius: 8px;
     padding: 0.75rem 1.5rem;
@@ -287,5 +290,135 @@ body {
 
 .btn-keranjang:hover {
     background: white;
-    color: #4c66ff; /* Berubah menjadi warna biru primary saat hover */
+    color: #4c66ff;
+}
+
+
+/* orders *//* Styling Halaman Orders (Frosted Glass) */
+.bandeng-order-card {
+    border: 1px solid #1d0655c2;
+    border-radius: 8px;
+    background-color: rgba(148, 163, 248, 0.274);
+    /* Card tetap putih agar mudah dibaca */
+    /* Tambahkan bayangan jika perlu, cth: box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); */
+}
+
+/* Header (Bagian Tanggal & Status) */
+.bandeng-order-header {
+    background-color: #510dee7c;
+    /* Latar belakang header abu-abu muda */
+    border-bottom: 1px solid #4938ac;
+    font-size: 0.85rem;
+    padding: 0.75rem 1.25rem;
+    color: #fdfcfc;
+    /* Warna teks gelap */
+}
+
+/* Badge Status Selesai */
+.bandeng-status-badge {
+    background-color: #fdfdfdbb;
+    /* Latar belakang hijau sangat muda */
+    color: #460080;
+    /* Teks hijau gelap */
+    padding: 0.3em 0.6em;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.bandeng-order-id {
+    color: #999;
+    font-style: italic;
+}
+
+/* Info Penjual (79Bintang) */
+.bandeng-seller-name {
+    color: #333;
+    font-weight: bold;
+}
+
+/* Body (Detail Produk & Harga) */
+.bandeng-order-body {
+    padding: 1.25rem;
+}
+
+.bandeng-product-thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.bandeng-product-name {
+    color: rgb(234, 227, 247);
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+
+.bandeng-product-qty-price {
+    font-size: 0.8rem;
+    color: rgba(202, 202, 202, 0.658);
+    /* Warna abu-abu yang lebih netral */
+}
+
+.bandeng-total-label {
+    font-size: 0.8rem;
+    color: #999;
+    margin-bottom: 0;
+}
+
+.bandeng-total-price {
+    color: #f7f4f4b0;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Actions (Tombol) */
+.bandeng-order-actions {
+    border-top: 1px solid rgba(148, 163, 248, 0.705);
+}
+
+.bandeng-action-link {
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: #2423239c !important;
+}
+
+/* Tombol Ulas (Outline) */
+.bandeng-btn-ulas {
+    background-color: linear-gradient(to right, #4c66ff, #0087ff);
+    border-color: rgba(148, 163, 248, 0.705);
+    color: white;
+    font-weight: bold;
+    border-radius: 6px;
+    padding: 0.5rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.bandeng-btn-ulas:hover {
+    background-color: rgb(104, 117, 189);
+}
+
+/* Tombol Beli Lagi (Solid Hijau) */
+.bandeng-btn-beli-lagi {
+    background-color: rgba(148, 163, 248, 0.705);
+    border-color: rgba(148, 163, 248, 0.705);
+    color: white;
+    font-weight: bold;
+    border-radius: 6px;
+    padding: 0.5rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.bandeng-btn-beli-lagi:hover {
+    background-color: rgba(104, 117, 189);
+    border-color: rgb(49, 56, 90);
+}
+
+/* Tombol Opsi Lain (Tiga Titik) */
+.bandeng-more-options-btn {
+    border-radius: 6px;
+    width: 40px;
+    padding: 0.5rem 0.6rem;
+    /* Menggunakan border abu-abu dari Bootstrap */
 }

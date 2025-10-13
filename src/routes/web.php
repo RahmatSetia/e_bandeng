@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Auth\UserAuthController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/register', [RegisterController::class, 'create'])->name('register');
@@ -18,3 +19,4 @@ Route::get('/', [HomeController::class, 'home'])->name('home');
 Route::get('/products', [ProductController::class, 'index'])->middleware('auth')->name('products');
 Route::get('/products/{id}', [ProductController::class, 'show'])->middleware('auth')->name('products.show');
 
+Route::get('/orders', [OrderController::class, 'index'])->middleware('auth')->name('orders');
