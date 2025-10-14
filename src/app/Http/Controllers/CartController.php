@@ -49,6 +49,11 @@ class CartController extends Controller
         }
     }
 
+    public function checkout()
+    {
+        return view('cart.checkout');
+    }
+
     public function qtyAdd($itemId){
         $item = Cart::find($itemId);
         if ($item && $item->user_id == auth()->id()) {
