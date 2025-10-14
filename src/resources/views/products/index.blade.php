@@ -23,7 +23,7 @@
                         <div class="d-grid mt-3">
                             <p>{{ $product['description'] }}</p>
                             <a href="{{ route('products.show', $product['id']) }}" class="btn btn-beli">Detail</a>
-                        </div>
+                        </div>  
                     </div>
                 </div>
             </div>

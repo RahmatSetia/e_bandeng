@@ -17,20 +17,20 @@
                         <h2 class="product-price-detail mt-4">Rp {{ number_format($product->price, 0, ',', '.') }}</h2>
 
                         <div class="mt-4">
-                            <h5 class="fw-bold">Deskripsi Produk</h5>
-                            
+                            <div class="col" style="display: flex; justify-content: space-between; align-items: center;">
+                                <h5 class="fw-bold">Deskripsi</h5>
+                                <p class="product-stock">Stok : {{ $product->stock }}</p>
+                            </div>
+
                             <p class="product-description">{{ $product->description }}</p>
-                            <p class="product-stock">Stok Tersedia: **{{ $product->stock }}**</p>
                         </div>
-                        
-                        <div class="d-grid gap-2 mt-5">
+
+                        <div class="gap-2" style="display: flex; justify-content: space-between;">
                             <button class="btn btn-beli-sekarang" type="button">Beli Sekarang</button>
-                            <form action="{{ route('cart.add', $product->id) }}" method="POST">
+                            <form class="d-inline" action="{{ route('cart.add', $product->id) }}" method="POST">
                                 @csrf
                                 <button class="btn btn-keranjang" type="submit">Tambah ke Keranjang</button>
                             </form>
-
-                            <a class="btn btn-keranjang" type="button" method="POST" href="{{ route('cart.add', $product->id) }}">Tambah ke Keranjang</a>
                         </div>
                     </div>
                 </div>
