@@ -8,7 +8,7 @@
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item"><a class="nav-link" href={{ route('home') }}>Home</a></li>
                 <li class="nav-item"><a class="nav-link" href={{ route('products') }}>Produk</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">Keranjang</a></li>
+                <li class="nav-item"><a class="nav-link" href={{ route('cart') }}>Keranjang</a></li>
                 <li class="nav-item"><a class="nav-link" href="#">Tentang Kami</a></li>
                 <li class="nav-item"><a class="nav-link" href="#">Kontak</a></li>
                 @if(Auth::check())

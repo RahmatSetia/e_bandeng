@@ -25,7 +25,12 @@
                         
                         <div class="d-grid gap-2 mt-5">
                             <button class="btn btn-beli-sekarang" type="button">Beli Sekarang</button>
-                            <button class="btn btn-keranjang" type="button">Tambah ke Keranjang</button>
+                            <form action="{{ route('cart.add', $product->id) }}" method="POST">
+                                @csrf
+                                <button class="btn btn-keranjang" type="submit">Tambah ke Keranjang</button>
+                            </form>
+
+                            <a class="btn btn-keranjang" type="button" method="POST" href="{{ route('cart.add', $product->id) }}">Tambah ke Keranjang</a>
                         </div>
                     </div>
                 </div>

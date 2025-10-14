@@ -2,7 +2,6 @@ body {
     background: linear-gradient(135deg, #667eea 0%, #2f184b 100%);
     background-color: #9b2b2b;
     color: #4A4A4A;
-}
 
 .btn-custom {
     background: linear-gradient(to right, #4c66ff, #0087ff);
@@ -229,12 +228,13 @@ body {
 
 /* Bagian Detail Teks */
 .product-details {
-    padding-left: 1.5rem;
+    padding-left: 1rem;
 }
 
 .product-name {
     font-size: 2.5rem;
-    font-weight: 700;
+    font-style: capitalize;
+    font-weight: 1000;
     color: white;
     margin-bottom: 0.5rem;
 }
@@ -245,15 +245,26 @@ body {
 }
 
 .product-price-detail {
-    font-size: 3rem;
+    font-size: 2rem;
     font-weight: 800;
     color: #4CAF50;
     /* Warna hijau menonjol untuk harga */
 }
 
-.product-description,
-.product-stock {
+.product-description {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 1rex;
+    height: 100px;
+    overflow-y: auto;
     color: rgba(255, 255, 255, 0.8);
+}
+
+.product-stock {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 0.5rem;
+    color: #ffcccb;
+    /* Warna merah muda untuk stok */
 }
 
 /* Tombol Beli Sekarang (Primary CTA) */
@@ -294,7 +305,8 @@ body {
 }
 
 
-/* orders *//* Styling Halaman Orders (Frosted Glass) */
+/* orders */
+/* Styling Halaman Orders (Frosted Glass) */
 .bandeng-order-card {
     border: 1px solid #1d0655c2;
     border-radius: 8px;
@@ -421,4 +433,108 @@ body {
     width: 40px;
     padding: 0.5rem 0.6rem;
     /* Menggunakan border abu-abu dari Bootstrap */
+}
+
+/* Styling Keranjang Belanja (Cart) */
+.bandeng-cart-group {
+    /* Menggunakan tema Frosted Glass yang lebih gelap */
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.bandeng-cart-header {
+    background: rgba(255, 255, 255, 0.05);
+    /* Sedikit lebih gelap dari body card */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.75rem 1.25rem;
+}
+
+.bandeng-seller-label {
+    color: white;
+    font-size: 1rem;
+}
+
+.bandeng-cart-checkbox {
+    /* Style Checkbox agar sesuai dengan tema gelap */
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.bandeng-cart-checkbox:checked {
+    background-color: #4c66ff;
+    /* Warna primary Anda (Biru) saat dicentang */
+    border-color: #4c66ff;
+}
+
+.bandeng-cart-body {
+    padding: 1.25rem;
+}
+
+.bandeng-cart-thumb {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.bandeng-cart-product-name {
+    color: white;
+    font-weight: 500;
+}
+
+.bandeng-cart-price {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Icon Aksi (Hapus, Favorit) */
+.bandeng-cart-icon {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.bandeng-cart-icon:hover {
+    color: #0087ff;
+    /* Biru terang saat hover */
+}
+
+/* Input Jumlah (Quantity) */
+.bandeng-qty-input {
+    width: 100px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.bandeng-qty-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    width: 25px;
+}
+
+.bandeng-qty-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.bandeng-qty-value {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 0;
+    /* Hilangkan fokus biru default */
+    box-shadow: none !important;
+}
+
+.bandeng-qty-value:focus {
+    background: transparent;
 }

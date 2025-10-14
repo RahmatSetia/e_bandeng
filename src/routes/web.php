@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Auth\UserAuthController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
@@ -20,3 +21,7 @@ Route::get('/products', [ProductController::class, 'index'])->middleware('auth')
 Route::get('/products/{id}', [ProductController::class, 'show'])->middleware('auth')->name('products.show');
 
 Route::get('/orders', [OrderController::class, 'index'])->middleware('auth')->name('orders');
+
+Route::get('/cart', [CartController::class, 'index'])->middleware('auth')->name('cart');
+Route::post('/cart/add/{productId}', [CartController::class, 'addToCart'])->middleware('auth')->name('cart.add');
+Route::get('/cart/remove/{itemId}', [CartController::class, 'removeFromCart'])->middleware('auth')->name('cart.remove');

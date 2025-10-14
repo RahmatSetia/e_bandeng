@@ -1,0 +1,62 @@
+@extends('layouts.app')
+@section('content')
+<div class="container shadow-lg p-4 mt-4">
+    <h1>Your Cart</h1>
+    @if($cartItems->isEmpty())
+    <p>Your cart is empty 
+        <a href="{{ route('products') }}" class="btn btn-primary">Beli Sekarang</a>
+    </p>
+    @else
+    @foreach ($cartItems as $item)
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col">
+                <div class="card bandeng-cart-group mb-2">
+
+                    <div class="card-header bandeng-cart-header d-flex align-items-center">
+                        <label class="form-check-label bandeng-seller-label">
+                            <i class="fas fa-store me-1 text-success"></i>
+                            <span class="bandeng-cart-seller fw-bold">Bandeng Bu Darmono</span>
+                        </label>
+                    </div>
+
+                    <div class="card-body bandeng-cart-body">
+                        <div class="d-flex align-items-start">
+
+                            <div class="d-flex flex-grow-1 align-items-start">
+                                <div class="product-thumb-container me-3">
+                                    <img src="{{ asset('images/products/' . $item->product->image . '.jpg') }}" class="bandeng-cart-thumb" alt="{{ $item->product->name }}">
+                                </div>
+
+                                <div class="flex-grow-1">
+                                    <p class="bandeng-cart-product-name mb-0">{{ $item->product->name }}</p>
+                                </div>
+
+                                <div class="text-end ms-3">
+                                    <p class="bandeng-cart-price mb-2">Rp {{ number_format($item->product->price, 0, ',', '.') }}</p>
+
+                                    <div class="d-flex align-items-center justify-content-end bandeng-cart-actions">
+                                        <i class="bi bi-heart bandeng-cart-icon me-2" title="Wishlist"></i>
+                                        <a href="{{ route('cart.remove', $item->id) }}" class="bi bi-trash bandeng-cart-icon me-3" title="Hapus"></a>
+
+                                        <div class="input-group bandeng-qty-input">
+                                            <button class="btn btn-sm bandeng-qty-btn bandeng-qty-minus" type="button">-</button>
+                                            <input type="text" class="form-control form-control-sm bandeng-qty-value text-center" value="{{ $item->quantity }}">
+                                            <button class="btn btn-sm bandeng-qty-btn bandeng-qty-plus" type="button">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    @endforeach
+    @endif
+
+
+
+</div>
+@endsection

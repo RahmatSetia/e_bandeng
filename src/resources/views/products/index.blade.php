@@ -3,6 +3,7 @@
 @section('content')
 
 <div>
+    <div>
     <div class="container shadow-lg p-4 mt-4">
         <div class="row">
             <div>
@@ -29,6 +30,7 @@
             @endforeach
         </div>
     </div>
+</div>
 </div>
 
 @endsection
