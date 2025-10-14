@@ -49,6 +49,37 @@ class CartController extends Controller
         }
     }
 
+    public function qtyAdd($itemId){
+        $item = Cart::find($itemId);
+        if ($item && $item->user_id == auth()->id()) {
+            $product = Products::find($item->product_id);
+            if ($item->quantity + 1 <= $product->stock) {
+                $item->quantity += 1;
+                $item->save();
+                return redirect()->route('cart')->with('success', 'Jumlah produk di keranjang bertambah!');
+            } else {
+                return redirect()->route('cart')->with('error', 'Stok produk tidak mencukupi!');
+            }
+        } else {
+            return redirect()->route('cart')->with('error', 'Produk tidak ditemukan di keranjang!');
+        }
+    }
+
+    public function qtyMinus($itemId){
+        $item = Cart::find($itemId);
+        if ($item && $item->user_id == auth()->id()) {
+            if ($item->quantity > 1) {
+                $item->quantity -= 1;
+                $item->save();
+                return redirect()->route('cart')->with('success', 'Jumlah produk di keranjang berkurang!');
+            } else {
+                return redirect()->route('cart')->with('error', 'Jumlah produk tidak bisa kurang dari 1!');
+            }
+        } else {
+            return redirect()->route('cart')->with('error', 'Produk tidak ditemukan di keranjang!');
+        }
+    }
+
     public function removeFromCart($itemId){
         $item = Cart::find($itemId);
         if ($item && $item->user_id == auth()->id()) {

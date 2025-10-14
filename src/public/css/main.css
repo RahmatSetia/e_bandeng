@@ -526,14 +526,13 @@ main {
 /* Input Jumlah (Quantity) */
 .bandeng-qty-input {
     width: 100px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 6px;
     overflow: hidden;
 }
 
 .bandeng-qty-btn {
     background: rgba(255, 255, 255, 0.1);
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.2);
     color: white;
     width: 25px;
 }
@@ -544,7 +543,7 @@ main {
 
 .bandeng-qty-value {
     background: transparent;
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.2);
     color: white;
     padding: 0;
     /* Hilangkan fokus biru default */

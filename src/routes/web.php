@@ -24,4 +24,6 @@ Route::get('/orders', [OrderController::class, 'index'])->middleware('auth')->na
 
 Route::get('/cart', [CartController::class, 'index'])->middleware('auth')->name('cart');
 Route::post('/cart/add/{productId}', [CartController::class, 'addToCart'])->middleware('auth')->name('cart.add');
+Route::put('/cart/qtyAdd/{itemId}', [CartController::class, 'qtyAdd'])->middleware('auth')->name('cart.qtyAdd');
+Route::put('/cart/qtyMinus/{itemId}', [CartController::class, 'qtyMinus'])->middleware('auth')->name('cart.qtyMinus');
 Route::get('/cart/remove/{itemId}', [CartController::class, 'removeFromCart'])->middleware('auth')->name('cart.remove');

@@ -40,9 +40,20 @@
                                         <a href="{{ route('cart.remove', $item->id) }}" class="bi bi-trash bandeng-cart-icon me-3" title="Hapus"></a>
 
                                         <div class="input-group bandeng-qty-input">
-                                            <button class="btn btn-sm bandeng-qty-btn bandeng-qty-minus" type="button">-</button>
+                                            <form action="{{ route('cart.qtyMinus', $item->id) }}" method="POST">
+                                                @csrf
+                                                @method('PUT')
+                                                <button class="btn btn-sm bandeng-qty-btn bandeng-qty-minus" type="submit">-</button>
+                                            </form>
+
                                             <input type="text" class="form-control form-control-sm bandeng-qty-value text-center" value="{{ $item->quantity }}">
-                                            <button class="btn btn-sm bandeng-qty-btn bandeng-qty-plus" type="button">+</button>
+                                            <!-- call route qtyAdd -->
+
+                                            <form action="{{ route('cart.qtyAdd', $item->id) }}" method="POST">
+                                                @csrf
+                                                @method('PUT')
+                                                <button class="btn btn-sm bandeng-qty-btn bandeng-qty-plus" type="submit">+</button>
+                                            </form>
                                         </div>
                                     </div>
                                 </div>
