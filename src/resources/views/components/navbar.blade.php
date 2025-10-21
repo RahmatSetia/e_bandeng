@@ -19,6 +19,14 @@
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
                         <li>
+                            <a href="{{ route('user.profile')}}" class="dropdown-item">Profile</a>
+                        </li>
+
+                        <li>
+                            <a href="{{ route('orders')}}" class="dropdown-item">Pesanan Saya</a>
+                        </li>
+
+                        <li>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
                                 <button type="submit" class="dropdown-item">Logout</button>

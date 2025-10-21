@@ -2,10 +2,38 @@
 @section('content')
 <div class="container my-5">
     <div class="row justify-content-center">
-        <div class="col-lg-7 mb-4">
+        <h3>Checkout</h3>
+        <div class="col-lg-8 mb-4">
+            <div class="card bandeng-checkout-card p-4 mb-4">
+                <h2 class="bandeng-checkout-title mb-4"><i class="fas fa-truck me-2"></i> Alamat pengiriman</h2>
+
+                <form>
+                    <div class="mb-3">
+                        <label for="address" class="bandeng-form-label">Alamat Lengkap</label>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2 mb-3">
+                            <b>
+                                {{ $user->full_name }}
+                            </b>
+                            <br>
+                            <!-- phone from address -->
+                            {{ $addresses->first()->phone }}
+
+                        </div>
+                        <div class="col mb-3">
+                            <textarea class="form-control bandeng-form-control" id="address" rows="3" required>{{ $addresses->first()->address }}</textarea>
+                        </div>
+                        <div class="col-md-2 ">
+                            <button type="button" class="btn btn-primary border-1">Ubah</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
             <div class="card bandeng-checkout-card p-4">
-                <h2 class="bandeng-checkout-title mb-4"><i class="fas fa-truck me-2"></i> Alamat & Pengiriman</h2>
-                
+                <h4>Bandeng bu darmono</h4>
+
                 <form>
                     <div class="mb-3">
                         <label for="address" class="bandeng-form-label">Alamat Lengkap</label>
@@ -21,9 +49,9 @@
                             <input type="text" class="form-control bandeng-form-control" id="zip" value="50174" required>
                         </div>
                     </div>
-                    
+
                     <h2 class="bandeng-checkout-title mt-4 mb-3"><i class="fas fa-wallet me-2"></i> Metode Pembayaran</h2>
-                    
+
                     <div class="form-check mb-2">
                         <input class="form-check-input bandeng-radio-input" type="radio" name="payment" id="transfer" checked>
                         <label class="form-check-label bandeng-radio-label" for="transfer">
@@ -45,8 +73,8 @@
             </div>
         </div>
 
-        <div class="col-lg-5">
-            <div class="card bandeng-checkout-card p-4 sticky-top bandeng-summary-sticky">
+        <div class="col">
+            <div class="card bandeng-checkout-card p-4 bandeng-summary-sticky">
                 <h2 class="bandeng-checkout-title mb-4"><i class="fas fa-receipt me-2"></i> Ringkasan Pesanan</h2>
 
                 <div class="bandeng-summary-item pb-3 mb-3">

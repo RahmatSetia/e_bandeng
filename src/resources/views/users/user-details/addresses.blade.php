@@ -1,0 +1,26 @@
+<div class="tab-pane fade" id="nav-addreses" role="tabpanel" aria-labelledby="nav-addreses-tab">
+    <h2 class="bandeng-profile-title mb-4"><i class="fas fa-map-marker-alt me-2"></i> Daftar Alamat</h2>
+    <div class="d-flex justify-content-end mb-3">
+        <button class="btn bandeng-btn-primary">Tambah Alamat</button>
+    </div>
+
+    @if ($addresses)
+    @foreach ($addresses as $address)
+    <div class="card bandeng-address-card mb-3 p-3">
+        <div class="card-body p-0">
+            <h5 class="bandeng-address-name mb-1">{{ $address->recipient_name }} <span class="badge bandeng-address-badge">{{ $address->label }}</span></h5>
+            <p class="bandeng-address-text mb-1">{{ $address->address }}, {{ $address->city }}, {{ $address->province }}, {{ $address->postal_code }}</p>
+            <p class="bandeng-address-text mb-2">Telepon: **{{ $address->phone }}**</p>
+            <div class="d-flex justify-content-end">
+                <button class="btn bandeng-btn-secondary btn-sm me-2">Ubah</button>
+                <button class="btn bandeng-btn-danger btn-sm">Hapus</button>
+            </div>
+        </div>
+    </div>
+    @endforeach
+    @else
+    <div class="alert bandeng-alert-info text-center" role="alert">
+        Anda belum memiliki alamat tersimpan.
+    </div>
+    @endif
+</div>

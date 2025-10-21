@@ -1,5 +1,5 @@
 body {
-    background: linear-gradient(135deg, #667eea 0%, #2f184b 100%);
+    background: linear-gradient(135deg, #7e92eb 0%, #381661 100%);
     background-color: #9b2b2b;
     color: #4A4A4A;
 
@@ -552,4 +552,108 @@ main {
 
 .bandeng-qty-value:focus {
     background: transparent;
+}
+
+/* --- Styling Halaman Biodata --- */
+
+.bandeng-image-avatar {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border: 3px solid #4c66ff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Garis Pemisah di Sidebar */
+.bandeng-divider {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Menu Navigasi Vertikal di Sidebar */
+/* Mengubah kelas dari list-group-item ke bandeng-list-item-tab */
+.bandeng-profile-list-group .list-group-item {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+    transition: all 0.2s ease;
+    padding: 0.75rem 0.5rem;
+    border-radius: 0; /* Hilangkan border radius bawaan list group */
+}
+
+.bandeng-profile-list-group .list-group-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+.bandeng-list-item-tab.active {
+    /* Tampilan menu yang sedang aktif */
+    background: rgba(255, 255, 255, 0.15) !important; 
+    color: white !important;
+    border-left: 4px solid #0087ff !important; /* Garis Biru sebagai penanda aktif */
+    /* Hapus border radius agar terlihat seperti tab vertikal */
+    border-radius: 0 !important; 
+    font-weight: 700;
+}
+
+/* Konten Tab Kanan: Styling Form telah menggunakan bandeng-form-control */
+
+/* Styling Card Alamat (Daftar Alamat) */
+.bandeng-address-card {
+    /* Mirip dengan card checkout, tetapi sedikit berbeda untuk kontras */
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    color: white;
+}
+
+.bandeng-address-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+}
+
+.bandeng-address-badge {
+    background-color: #4c66ff; /* Biru primary */
+    color: white;
+    font-weight: normal;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+}
+
+.bandeng-address-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+/* Tombol Kustom untuk Halaman Alamat */
+.bandeng-btn-primary {
+    /* Menggunakan gradien biru Anda */
+    background: linear-gradient(to right, #4c66ff, #0087ff);
+    border: none;
+    color: white;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.bandeng-btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+}
+
+.bandeng-btn-danger {
+    background-color: #dc3545;
+    border: none;
+    color: white;
+}
+
+/* Alert Info untuk Alamat Kosong */
+.bandeng-alert-info {
+    background: rgba(13, 202, 240, 0.2);
+    border-color: rgba(13, 202, 240, 0.5);
+    color: #ade8f4;
 }

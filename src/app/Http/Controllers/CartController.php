@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Cart;
 use App\Models\Products;
+use App\Models\User;
+use App\Models\UserAddresses;
 use Illuminate\Http\Request;
 
 class CartController extends Controller
@@ -49,11 +51,7 @@ class CartController extends Controller
         }
     }
 
-    public function checkout()
-    {
-        return view('cart.checkout');
-    }
-
+    
     public function qtyAdd($itemId){
         $item = Cart::find($itemId);
         if ($item && $item->user_id == auth()->id()) {
@@ -69,6 +67,7 @@ class CartController extends Controller
             return redirect()->route('cart')->with('error', 'Produk tidak ditemukan di keranjang!');
         }
     }
+    
 
     public function qtyMinus($itemId){
         $item = Cart::find($itemId);
@@ -93,5 +92,16 @@ class CartController extends Controller
         } else {
             return redirect()->route('cart')->with('error', 'Produk tidak ditemukan di keranjang!');
         }
+    }
+
+    public function checkout()
+    {
+        // Load addresses for the authenticated user and pass to view
+        $userId = auth()->id();
+        $addresses = UserAddresses::where('user_id', $userId)
+            ->orderByDesc('is_default')
+            ->get();
+        $user = User::find($userId);
+        return view('cart.checkout', compact('addresses', 'user'));
     }
 }

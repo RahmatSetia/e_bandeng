@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\UserAuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/register', [RegisterController::class, 'create'])->name('register');
@@ -21,6 +22,9 @@ Route::get('/products', [ProductController::class, 'index'])->middleware('auth')
 Route::get('/products/{id}', [ProductController::class, 'show'])->middleware('auth')->name('products.show');
 
 Route::get('/orders', [OrderController::class, 'index'])->middleware('auth')->name('orders');
+
+// User Profile Routes
+Route::get('/user/profile', [UserController::class, 'profile'])->middleware('auth')->name('user.profile');
 
 // Cart Routes
 Route::get('/cart', [CartController::class, 'index'])->middleware('auth')->name('cart');
