@@ -20,7 +20,7 @@
             @foreach ($displayProducts as $display)
             <div class="col-md-4">
                 <div class="card h-100 shadow-sm">
-                    <img src="{{ asset('images/products/' . $display[0]->image . '.jpg') }}" class="card-img-top" alt="Bandeng Presto Original">
+                    <img src="{{ asset('images/products/' . $display[0]->image . '.jpg') }}" class="card-img-top" height="250" alt="Bandeng Presto Original">
                     <div class="card-body">
                         <h5 class="card-title">{{ $display[0]->name }}</h5>
                         <p class="card-text">Caption</p>
