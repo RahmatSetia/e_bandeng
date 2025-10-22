@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('full_name');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
-
+            $table->string('role')->default('user')->comment('user, admin');
             $table->string('phone', 20)->nullable();
             $table->string('city')->nullable();
             $table->string('province')->nullable();
