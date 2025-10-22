@@ -657,3 +657,54 @@ main {
     border-color: rgba(13, 202, 240, 0.5);
     color: #ade8f4;
 }
+
+/* Styling Modal Pop-up (Flash Message) */
+
+.bandeng-modal-content {
+    /* Efek Frosted Glass untuk Modal */
+    background: rgba(255, 255, 255, 0.15); 
+    backdrop-filter: blur(15px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white; 
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.bandeng-modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.bandeng-modal-title {
+    font-weight: bold;
+    color: white;
+}
+
+/* Tombol Close di Header (X) */
+.bandeng-btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%); /* Membuat ikon 'X' berwarna putih */
+    opacity: 0.8;
+}
+
+.bandeng-modal-body {
+    /* Isi pesan */
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.bandeng-modal-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Tombol Tutup di Footer */
+.bandeng-modal-btn-close {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.bandeng-modal-btn-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    color: white;
+}

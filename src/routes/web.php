@@ -25,6 +25,7 @@ Route::get('/orders', [OrderController::class, 'index'])->middleware('auth')->na
 
 // User Profile Routes
 Route::get('/user/profile', [UserController::class, 'profile'])->middleware('auth')->name('user.profile');
+Route::post('/user/profile/update-password', [UserController::class, 'updatePassword'])->middleware('auth')->name('user.updatePassword');
 
 // Cart Routes
 Route::get('/cart', [CartController::class, 'index'])->middleware('auth')->name('cart');
@@ -33,3 +34,7 @@ Route::put('/cart/qtyAdd/{itemId}', [CartController::class, 'qtyAdd'])->middlewa
 Route::put('/cart/qtyMinus/{itemId}', [CartController::class, 'qtyMinus'])->middleware('auth')->name('cart.qtyMinus');
 Route::get('/cart/remove/{itemId}', [CartController::class, 'removeFromCart'])->middleware('auth')->name('cart.remove');
 Route::get('/cart/checkout', [CartController::class, 'checkout'])->middleware('auth')->name('cart.checkout');
+
+Route::get('/test', function () {
+    return redirect()->back()->with('error', 'Flash message berhasil ditampilkan!');
+});

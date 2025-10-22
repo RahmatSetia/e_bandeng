@@ -8,14 +8,17 @@
         <div class="col-lg-3 mb-4">
             <div class="card bandeng-profile-nav-card p-4">
 
-                <div class="text-center mb-3">
-                    @if ($user->profile_picture)
-                    <img src="{{ asset('storage/' . $user->profile_picture) }}" alt="User Avatar" class="bandeng-image-avatar rounded mb-2">
-                    @else
-                    <img src="{{ asset('images/profile/avatar.png') }}" alt="Default Avatar" class="bandeng-image-avatar rounded mb-2">
-                    @endif
-                    <p class="mb-0 fw-bold mt-2">Halo, {{ $user->full_name }}</p>
-                    <small class="text-white-50">{{ $user->email }}</small>
+                <div class="text-center">
+                    <div style="padding: 5 5 5 5;">
+
+                        @if ($user->profile_picture)
+                        <img src="{{ asset('storage/' . $user->profile_picture) }}" alt="User Avatar" class="bandeng-image-avatar rounded mb-2">
+                        @else
+                        <img src="{{ asset('images/profile/avatar.png') }}" alt="Default Avatar" class="bandeng-image-avatar rounded mb-2">
+                        @endif
+                        <p class="mb-0 fw-bold mt-2">Halo, {{ $user->full_name }}</p>
+                        <small class="text-white-50">{{ $user->email }}</small>
+                    </div>
                 </div>
 
                 <hr class="bandeng-divider">
