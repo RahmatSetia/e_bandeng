@@ -10,6 +10,18 @@
 
                 <div class="text-center">
                     <div style="padding: 5 5 5 5;">
+                        @role('user')
+                        <p style="font-weight: bold;">USER</p>
+                        @endrole
+
+                        @role('admin')
+                        <p style="font-weight: bold;">ADMIN</p>
+                        @endrole
+
+                        @role('superadmin')
+                        <p style="font-weight: bold;">Super ADMIN</p>
+                        @endrole
+
 
                         @if ($user->profile_picture)
                         <img src="{{ asset('storage/' . $user->profile_picture) }}" alt="User Avatar" class="bandeng-image-avatar rounded mb-2">
@@ -24,6 +36,7 @@
                 <hr class="bandeng-divider">
 
                 <div class="list-group bandeng-profile-list-group" role="tablist">
+
                     <a class="list-group-item bandeng-list-item-tab active" id="nav-bio-tab" data-bs-toggle="list" href="#nav-bio" role="tab" aria-controls="nav-bio">
                         <i class="fas fa-address-card me-2"></i> Biodata Diri
                     </a>

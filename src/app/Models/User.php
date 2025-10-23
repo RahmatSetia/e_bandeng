@@ -51,4 +51,38 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // Check if user has specific role
+    public function hasRole(string $role): bool
+    {
+        return $this->role === $role;
+    }
+
+    // Check if user has any of the given roles
+    public function hasAnyRole(array $roles): bool
+    {
+        return in_array($this->role, $roles);
+    }
+
+    // Role checker methods
+    public function isUser(): bool
+    {
+        return $this->role === 'user';
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === 'superadmin';
+    }
+
+    // Check if user is admin or superadmin
+    public function isAdminOrAbove(): bool
+    {
+        return in_array($this->role, ['admin', 'superadmin']);
+    }
 }
