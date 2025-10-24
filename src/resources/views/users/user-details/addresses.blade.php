@@ -6,7 +6,7 @@
         </button>
     </div>
 
-    @if ($addresses)
+    @if ($addresses == null)
     @foreach ($addresses as $address)
     <div class="card bandeng-address-card mb-3 p-3">
         <div class="card-body p-0">
