@@ -1,7 +1,9 @@
 <div class="tab-pane fade" id="nav-addreses" role="tabpanel" aria-labelledby="nav-addreses-tab">
     <h2 class="bandeng-profile-title mb-4"><i class="fas fa-map-marker-alt me-2"></i> Daftar Alamat</h2>
     <div class="d-flex justify-content-end mb-3">
-        <button class="btn bandeng-btn-primary">Tambah Alamat</button>
+        <button class="btn bandeng-btn-primary" data-bs-toggle="modal" data-bs-target="#addAddressModal">
+            <i class="fas fa-plus me-1"></i> Tambah Alamat
+        </button>
     </div>
 
     @if ($addresses)
@@ -13,7 +15,7 @@
             <p class="bandeng-address-text mb-2">Telepon: **{{ $address->phone }}**</p>
             <div class="d-flex justify-content-end">
                 <button class="btn bandeng-btn-secondary btn-sm me-2">Ubah</button>
-                <button class="btn bandeng-btn-danger btn-sm">Hapus</button>
+                <button class="btn bandeng-btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#delAddressModal" data-id="{{ $address->id }}">Hapus</button>
             </div>
         </div>
     </div>

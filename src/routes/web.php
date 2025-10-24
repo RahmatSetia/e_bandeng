@@ -34,6 +34,11 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/user/profile', [UserController::class, 'profile'])->name('user.profile');
     Route::post('/user/profile/update-password', [UserController::class, 'updatePassword'])->name('user.updatePassword');
 
+    Route::post('/address/add', [UserController::class, 'addAddress'])->name('address.add');
+    Route::post('/address/del', [UserController::class, 'delAddressById'])->name('address.del');
+    // Route::post('/address/del/{addId}', [UserController::class, 'delAddress'])->name('address.del');
+
+
     // Cart Routes
     Route::get('/cart', [CartController::class, 'index'])->name('cart');
     Route::post('/cart/add/{productId}', [CartController::class, 'addToCart'])->name('cart.add');
@@ -42,7 +47,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/cart/remove/{itemId}', [CartController::class, 'removeFromCart'])->name('cart.remove');
     Route::get('/cart/checkout', [CartController::class, 'checkout'])->name('cart.checkout');
 
-    
 });
 
 // User Only
