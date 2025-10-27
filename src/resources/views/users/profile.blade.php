@@ -162,7 +162,7 @@
 <div class="modal fade" id="delAddressModal" tabindex="-1" aria-labelledby="delAddressModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content bandeng-modal-content">
-            <form method="POST" action="{{ route('address.del') }}">
+            <form method="POST" id="deleteAddressForm">
                 @csrf
                 <input type="hidden" name="address_id" id="deleteAddressId">
                 <div class="modal-header bandeng-modal-header">
@@ -192,19 +192,16 @@
     document.addEventListener('DOMContentLoaded', function() {
         const delAddressModal = document.getElementById('delAddressModal');
         delAddressModal.addEventListener('show.bs.modal', function(event) {
-            const button = event.relatedTarget; // tombol yang diklik
+            const button = event.relatedTarget;
             const addressId = button.getAttribute('data-id');
+            const form = document.getElementById('deleteAddressForm');
 
-            // Tampilkan di teks modal
-            const modalItemId = delAddressModal.querySelector('#modalItemId');
-            modalItemId.textContent = addressId;
-
-            // Isi input hidden form
-            const inputId = delAddressModal.querySelector('#deleteAddressId');
-            inputId.value = addressId;
+            // Ganti action form secara dinamis
+            form.action = `/address/delete/${addressId}`;
         });
     });
 </script>
+
 
 
 @endsection

@@ -14,7 +14,6 @@ class UserController extends Controller
     {
         $user = auth()->user();
         $addresses = Address::where('user_id', $user->id)->get();
-        // dd($address);
         return view('users.profile', compact('user', 'addresses'));
     }
 
@@ -71,30 +70,23 @@ class UserController extends Controller
         return redirect()->back()->with('success', 'Alamat baru berhasil ditambahkan.');
     }
 
-    // delete address
-    public function delAddressById(Request $request)
+    // delete address by id.
+    public function deleteById($id)
     {
-        $addId = $request->address_id;
         try {
             $user = auth()->user();
+            $address = Address::find($id);
 
-            $address = Address::find($addId);
-
-            //valid del address
             if (!$address) {
                 return redirect()->back()->with('error', 'Alamat tidak ditemukan');
             }
-
-            // Pastikan alamat milik user yang sedang login
             if ($user->id != $address->user_id) {
                 return redirect()->back()->with('error', 'Anda tidak memiliki izin untuk menghapus alamat ini.');
             }
 
             $address->delete();
-
             return redirect()->back()->with('success', 'Alamat berhasil dihapus');
         } catch (\Exception $e) {
-            // Log error untuk debugging
             \Log::error('Gagal menghapus alamat: ' . $e->getMessage());
 
             return response()->json([

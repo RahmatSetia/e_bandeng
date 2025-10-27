@@ -35,7 +35,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/user/profile/update-password', [UserController::class, 'updatePassword'])->name('user.updatePassword');
 
     Route::post('/address/add', [UserController::class, 'addAddress'])->name('address.add');
-    Route::post('/address/del', [UserController::class, 'delAddressById'])->name('address.del');
+    Route::post('/address/delete/{id}', [UserController::class, 'deleteById'])->name('address.delete');
     // Route::post('/address/del/{addId}', [UserController::class, 'delAddress'])->name('address.del');
 
 
