@@ -17,6 +17,30 @@ class UserController extends Controller
         return view('users.profile', compact('user', 'addresses'));
     }
 
+    //update name
+    public function updateName(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'changeName' => 'required|min:8'
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()->with('error', 'Nama harus di isi, minimal 8 karakter');
+        }
+
+        //if user doesnt match with user in request
+        $userId = auth()->user()->id;
+        if ($request->idUser != $userId) {
+            return redirect()->back()->with('error', 'Anda tidak memiliki izin untuk merubah nama ini!!!');
+        }
+
+        $userUpdate = User::find($request->idUser);
+        $userUpdate->full_name = $request->changeName;
+        $userUpdate->save();
+
+        return redirect()->back()->with('success', 'Nama berhasil di ubah!');
+    }
+
     //update password
     public function updatePassword(Request $request)
     {
@@ -39,6 +63,49 @@ class UserController extends Controller
         $user->save();
 
         return redirect()->back()->with('success', 'Password berhasil diubah.');
+    }
+
+    public function addPhoneByUserId(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'addPhone' => 'required|min:12|numeric',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()->with('error', 'Harus Angka. Minimal 10 Karakter');
+        }
+
+        $userId = auth()->user()->id;
+        if ($request->idUser != $userId) {
+            return redirect()->back()->with('error', 'Anda tidak memiliki izin untuk merubah nama ini!!!');
+        }
+
+        $userUpdate = User::find($request->idUser);
+        $userUpdate->phone = $request->addPhone;
+        $userUpdate->save();
+
+        return redirect()->back()->with('success', 'Nomor handphone berhasil di tambah!');
+    }
+
+    public function updatePhoneByUserId(Request $request){
+        $validator = Validator::make($request->all(), [
+            'updatePhone' => 'required|min:12|numeric',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()->with('error', 'Harus Angka. Minimal 10 Karakter');
+        }
+
+        $userId = auth()->user()->id;
+        if ($request->idUser != $userId) {
+            return redirect()->back()->with('error', 'Anda tidak memiliki izin untuk merubah nama ini!!!');
+        }
+
+        $userUpdate = User::find($request->idUser);
+        $userUpdate->phone = $request->updatePhone;
+        $userUpdate->save();
+
+        return redirect()->back()->with('success', 'Nomor handphone berhasil di ubah!');
     }
 
     //add address

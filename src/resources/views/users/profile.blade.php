@@ -187,6 +187,98 @@
 </div>
 <!-- end modal del address -->
 
+<!-- modal update name -->
+<div class="modal fade" id="updateNameModal" tabindex="-1" aria-labelledby="updateNameModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bandeng-modal-content">
+            <!-- <form method="POST" id="updateNameForm"> -->
+            <form method="POST" id="updateNameForm">
+                @csrf
+                <div class="modal-header bandeng-modal-header">
+                    <h5 class="modal-title bandeng-modal-title" id="updateNameModalLabel">
+                        <i class="fa-solid fa-pencil"></i> Ubah nama
+                    </h5>
+                    <button type="button" class="btn-close bandeng-btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p>Apakah Anda yakin untuk mengubah nama ini?</p>
+                    <input type="hidden" class="form-control bandeng-form-control" id="idUser" name="idUser" value="{{ $user->id }}" hidden>
+                    <input type="text" class="form-control bandeng-form-control" id="changeName" name="changeName">
+                </div>
+
+                <div class="modal-footer bandeng-modal-footer">
+                    <button type="submit" id="btnChangeNameSave" class="btn btn-beli-sekarang">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- end -->
+
+<!-- modal add phone -->
+<div class="modal fade" id="addPhoneModal" tabindex="-1" aria-labelledby="addPhoneModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bandeng-modal-content">
+            <form method="POST" id="addPhoneForm">
+                @csrf
+                <div class="modal-header bandeng-modal-header">
+                    <h5 class="modal-title bandeng-modal-title" id="addPhoneModalLabel">
+                        <i class="fa-solid fa-pencil"></i> Tambah Nomor HP
+                    </h5>
+                    <button type="button" class="btn-close bandeng-btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p>Apakah Anda yakin untuk menambah Nomor ini?</p>
+                    <input type="hidden" class="form-control bandeng-form-control" id="idUser" name="idUser" value="{{ $user->id }}" hidden>
+                    <div class="input-group">
+                        <span class="input-group-text">+62</span>
+                        <input type="tel" class="form-control bandeng-form-control" id="addPhone" name="addPhone" placeholder="81234567890">
+                    </div>
+                </div>
+
+                <div class="modal-footer bandeng-modal-footer">
+                    <button type="submit" id="btnAddPhoneSave" class="btn btn-beli-sekarang">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- end -->
+
+<!-- modal update phone -->
+<div class="modal fade" id="updatePhoneModal" tabindex="-1" aria-labelledby="updatePhoneModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bandeng-modal-content">
+            <form method="POST" id="updatePhoneForm">
+                @csrf
+                <div class="modal-header bandeng-modal-header">
+                    <h5 class="modal-title bandeng-modal-title" id="updateNameModalLabel">
+                        <i class="fa-solid fa-pencil"></i> Ubah Nomor HP
+                    </h5>
+                    <button type="button" class="btn-close bandeng-btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p>Apakah Anda yakin untuk mengubah Nomor ini?</p>
+                    <input type="idUser" class="form-control bandeng-form-control" id="idUser" name="idUser" value="{{ $user->id }}" hidden>
+                    <div class="input-group">
+                        <span class="input-group-text">+62</span>
+                        <input type="tel" class="form-control bandeng-form-control" id="updatePhone" name="updatePhone" placeholder="{{ $user->phone }}">
+                    </div>
+                </div>
+
+                <div class="modal-footer bandeng-modal-footer">
+                    <button type="submit" id="btnChangePhoneSave" class="btn btn-beli-sekarang">Simpan</button>
+                    <!-- <button type="submit" id="btnDeleteAddress" class="btn btn-beli-sekarang">Hapus</button> -->
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- end -->
+
 <!-- for parsing id address by user id -->
 <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -199,9 +291,34 @@
             // Ganti action form secara dinamis
             form.action = `/address/delete/${addressId}`;
         });
+
+        const updateNameModal = document.getElementById('updateNameModal');
+        updateNameModal.addEventListener('show.bs.modal', function(event) {
+            const button = event.relatedTarget;
+            const userId = button.getAttribute('data-id-user');
+            const form = document.getElementById('updateNameForm');
+
+            form.action = `/user/profile/update-name/${userId}`;
+        });
+
+        const addPhoneModal = document.getElementById('addPhoneModal');
+        addPhoneModal.addEventListener('show.bs.modal', function(event) {
+            const button = event.relatedTarget;
+            const userId = button.getAttribute('data-id-user-phone');
+            const form = document.getElementById('addPhoneForm');
+
+            form.action = `/user/profile/add-phone/${userId}`;
+        });
+
+        const updatePhoneModal = document.getElementById('updatePhoneModal');
+        updatePhoneModal.addEventListener('show.bs.modal', function(event) {
+            const button = event.relatedTarget;
+            const userId = button.getAttribute('data-id-user-phone');
+            const form = document.getElementById('updatePhoneForm');
+
+            form.action = `/user/profile/update-phone/${userId}`;
+        });
     });
 </script>
-
-
 
 @endsection

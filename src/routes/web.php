@@ -34,9 +34,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/user/profile', [UserController::class, 'profile'])->name('user.profile');
     Route::post('/user/profile/update-password', [UserController::class, 'updatePassword'])->name('user.updatePassword');
 
+    Route::post('/user/profile/update-name/{id}', [UserController::class, 'updateName'])->name('user.updateName');
+    Route::post('/user/profile/update-phone/{id}', [UserController::class, 'updatePhoneByUserId'])->name('user.updatePhone');
+    Route::post('/user/profile/add-phone/{id}', [UserController::class, 'addPhoneByUserId'])->name('user.addPhone');
+
     Route::post('/address/add', [UserController::class, 'addAddress'])->name('address.add');
     Route::post('/address/delete/{id}', [UserController::class, 'deleteById'])->name('address.delete');
-    // Route::post('/address/del/{addId}', [UserController::class, 'delAddress'])->name('address.del');
 
 
     // Cart Routes
@@ -46,7 +49,6 @@ Route::middleware(['auth'])->group(function () {
     Route::put('/cart/qtyMinus/{itemId}', [CartController::class, 'qtyMinus'])->name('cart.qtyMinus');
     Route::get('/cart/remove/{itemId}', [CartController::class, 'removeFromCart'])->name('cart.remove');
     Route::get('/cart/checkout', [CartController::class, 'checkout'])->name('cart.checkout');
-
 });
 
 // User Only
