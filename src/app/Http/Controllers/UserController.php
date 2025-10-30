@@ -65,6 +65,28 @@ class UserController extends Controller
         return redirect()->back()->with('success', 'Password berhasil diubah.');
     }
 
+    public function updateEmailByUserId(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'updateEmail' => 'required',
+        ]);
+
+        if ($validator->fails()) {
+            return redirect()->back()->with('error', 'Email harus di isi!');
+        }
+
+        $userId = auth()->user()->id;
+        if ($request->idUser != $userId) {
+            return redirect()->back()->with('error', 'Anda tidak memiliki izin untuk merubah nama ini!!!');
+        }
+
+        $userUpdate = User::find($request->idUser);
+        $userUpdate->email = $request->updateEmail;
+        $userUpdate->save();
+
+        return redirect()->back()->with('success', 'Email berhasil di ubah!');
+    }
+
     public function addPhoneByUserId(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -87,7 +109,8 @@ class UserController extends Controller
         return redirect()->back()->with('success', 'Nomor handphone berhasil di tambah!');
     }
 
-    public function updatePhoneByUserId(Request $request){
+    public function updatePhoneByUserId(Request $request)
+    {
         $validator = Validator::make($request->all(), [
             'updatePhone' => 'required|min:12|numeric',
         ]);

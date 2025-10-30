@@ -216,6 +216,35 @@
 </div>
 <!-- end -->
 
+<!-- modal update email -->
+<div class="modal fade" id="updateEmailModal" tabindex="-1" aria-labelledby="updateEmailModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bandeng-modal-content">
+            <!-- <form method="POST" id="updateNameForm"> -->
+            <form method="POST" id="updateEmailForm">
+                @csrf
+                <div class="modal-header bandeng-modal-header">
+                    <h5 class="modal-title bandeng-modal-title" id="updateEmailModalLabel">
+                        <i class="fa-solid fa-pencil"></i> Ubah email
+                    </h5>
+                    <button type="button" class="btn-close bandeng-btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p>Apakah Anda yakin untuk mengubah email ini?</p>
+                    <input type="hidden" class="form-control bandeng-form-control" id="idUser" name="idUser" value="{{ $user->id }}" hidden>
+                    <input type="text" class="form-control bandeng-form-control" id="updateEmail" name="updateEmail" placeholder="{{ $user->email }}">
+                </div>
+
+                <div class="modal-footer bandeng-modal-footer">
+                    <button type="submit" id="btnChangeNameSave" class="btn btn-beli-sekarang">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- end -->
+
 <!-- modal add phone -->
 <div class="modal fade" id="addPhoneModal" tabindex="-1" aria-labelledby="addPhoneModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
@@ -299,6 +328,15 @@
             const form = document.getElementById('updateNameForm');
 
             form.action = `/user/profile/update-name/${userId}`;
+        });
+
+        const updateEmailModal = document.getElementById('updateEmailModal');
+        updateEmailModal.addEventListener('show.bs.modal', function(event) {
+            const button = event.relatedTarget;
+            const userId = button.getAttribute('data-id-user');
+            const form = document.getElementById('updateEmailForm');
+
+            form.action = `/user/profile/update-email/${userId}`;
         });
 
         const addPhoneModal = document.getElementById('addPhoneModal');

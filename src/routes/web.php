@@ -35,6 +35,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/user/profile/update-password', [UserController::class, 'updatePassword'])->name('user.updatePassword');
 
     Route::post('/user/profile/update-name/{id}', [UserController::class, 'updateName'])->name('user.updateName');
+    Route::post('/user/profile/update-email/{id}', [UserController::class, 'updateEmailByUserId'])->name('user.updateEmail');
     Route::post('/user/profile/update-phone/{id}', [UserController::class, 'updatePhoneByUserId'])->name('user.updatePhone');
     Route::post('/user/profile/add-phone/{id}', [UserController::class, 'addPhoneByUserId'])->name('user.addPhone');
 

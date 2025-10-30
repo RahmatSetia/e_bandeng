@@ -46,7 +46,7 @@
             </div>
             @if ($user->email == null)
             <div class="col">
-                <a style="color: rgba(99, 240, 250, 0.81); cursor: pointer;" data-bs-toggle="modal" data-bs-target="#updateEmailModal" data-id="">Tambah</a>
+                <a style="color: rgba(99, 240, 250, 0.81); cursor: pointer;" data-bs-toggle="modal" data-bs-target="#addEmailModal" data-id="">Tambah</a>
             </div>
             @else
             <div class="col">
