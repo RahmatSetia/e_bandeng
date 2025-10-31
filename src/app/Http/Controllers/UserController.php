@@ -160,6 +160,41 @@ class UserController extends Controller
         return redirect()->back()->with('success', 'Alamat baru berhasil ditambahkan.');
     }
 
+    //update address
+    public function updateAddressById(Request $request, $id)
+    {
+        $address = Address::find($id);
+        try {
+
+            $validated = $request->validate([
+                'recipient_name' => 'required|string|max:255',
+                'phone'          => 'required|numeric|min_digits:10',
+                'address'        => 'required|string',
+                'city'           => 'required|string',
+                'province'       => 'required|string',
+                'postal_code'    => 'required|string|min:5|max:10',
+            ], [
+                // Custom messages
+                'recipient_name.required' => 'Nama penerima wajib diisi.',
+                'phone.required'          => 'Nomor telepon wajib diisi.',
+                'phone.numeric'           => 'Nomor telepon harus berupa angka.',
+                'phone.min_digits'        => 'Nomor telepon minimal 10 angka.',
+                'address.required'        => 'Alamat wajib diisi.',
+                'city.required'           => 'Kota wajib diisi.',
+                'province.required'       => 'Provinsi wajib diisi.',
+                'postal_code.required'    => 'Kode pos wajib diisi.',
+                'postal_code.min'         => 'Kode pos minimal 5 karakter.',
+            ]);
+
+            $address->update($validated);
+
+            return redirect()->back()->with('success', 'Alamat berhasil diperbarui!');
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            $firstError = collect($e->errors())->flatten()->first();
+            return redirect()->back()->with('error', $firstError);
+        }
+    }
+
     // delete address by id.
     public function deleteById($id)
     {

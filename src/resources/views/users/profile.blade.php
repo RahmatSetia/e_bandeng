@@ -158,6 +158,98 @@
 </div>
 <!-- end modal add address -->
 
+<!-- Modal Edit Address -->
+<div class="modal fade" id="editAddressModal" tabindex="-1" aria-labelledby="editAddressModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bandeng-modal-content">
+            <form method="POST" id="editAddressForm">
+                @csrf
+                @method('PUT')
+
+
+                <div class="modal-header bandeng-modal-header">
+                    <h5 class="modal-title bandeng-modal-title" id="updateAddressModalLabel">
+                        <i class="fas fa-plus-circle me-1"></i> Ubah Alamat
+                    </h5>
+                    <button type="button" class="btn-close bandeng-btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body bandeng-modal-body">
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="label" class="bandeng-form-label pt-2">Label Alamat (Contoh: Rumah/Kantor)</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control bandeng-form-control" id="editLabel" name="label" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="recipient_name" class="bandeng-form-label pt-2">Nama Penerima</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control bandeng-form-control" id="editRecipientName" name="recipient_name" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="phone" class="bandeng-form-label pt-2">Nomor Telepon</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="tel" class="form-control bandeng-form-control" id="editPhone" name="phone" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="province" class="bandeng-form-label pt-2">Provinsi</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control bandeng-form-control" id="editProvince" name="province" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="city" class="bandeng-form-label pt-2">Kota</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control bandeng-form-control" id="editCity" name="city" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="postal_code" class="bandeng-form-label pt-2">Kode Pos</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control bandeng-form-control" id="editPostalCode" name="postal_code" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="address" class="bandeng-form-label pt-2">Alamat Lengkap (Jalan, Detail)</label>
+                        </div>
+                        <div class="col-md-8">
+                            <textarea class="form-control bandeng-form-control" id="editAddress" name="address" rows="3" required></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer bandeng-modal-footer">
+                    <button type="button" class="btn bandeng-modal-btn-close" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-beli-sekarang">Simpan Alamat</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- end modal update address -->
+
 <!-- modal del address -->
 <div class="modal fade" id="delAddressModal" tabindex="-1" aria-labelledby="delAddressModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
@@ -191,7 +283,6 @@
 <div class="modal fade" id="updateNameModal" tabindex="-1" aria-labelledby="updateNameModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
         <div class="modal-content bandeng-modal-content">
-            <!-- <form method="POST" id="updateNameForm"> -->
             <form method="POST" id="updateNameForm">
                 @csrf
                 <div class="modal-header bandeng-modal-header">
@@ -204,7 +295,7 @@
                 <div class="modal-body">
                     <p>Apakah Anda yakin untuk mengubah nama ini?</p>
                     <input type="hidden" class="form-control bandeng-form-control" id="idUser" name="idUser" value="{{ $user->id }}" hidden>
-                    <input type="text" class="form-control bandeng-form-control" id="changeName" name="changeName">
+                    <input type="text" class="form-control bandeng-form-control" id="changeName" name="changeName" placeholder="{{ $user->full_name }}">
                 </div>
 
                 <div class="modal-footer bandeng-modal-footer">
@@ -311,6 +402,31 @@
 <!-- for parsing id address by user id -->
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        const editAddressModal = document.getElementById('editAddressModal');
+        editAddressModal.addEventListener('show.bs.modal', function(event) {
+            const button = event.relatedTarget;
+            const addressId = button.getAttribute('data-id');
+            const label = button.getAttribute('data-label');
+            const name = button.getAttribute('data-name');
+            const phone = button.getAttribute('data-phone');
+            const address = button.getAttribute('data-address');
+            const city = button.getAttribute('data-city');
+            const province = button.getAttribute('data-province');
+            const postal = button.getAttribute('data-postal');
+
+            const form = document.getElementById('editAddressForm');
+            // Ganti action form secara dinamis
+            form.action = `/address/${addressId}`;
+
+            document.getElementById('editLabel').value = label;
+            document.getElementById('editRecipientName').value = name;
+            document.getElementById('editPhone').value = phone;
+            document.getElementById('editAddress').value = address;
+            document.getElementById('editCity').value = city;
+            document.getElementById('editProvince').value = province;
+            document.getElementById('editPostalCode').value = postal;
+        });
+
         const delAddressModal = document.getElementById('delAddressModal');
         delAddressModal.addEventListener('show.bs.modal', function(event) {
             const button = event.relatedTarget;

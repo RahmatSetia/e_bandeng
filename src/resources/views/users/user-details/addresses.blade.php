@@ -14,8 +14,21 @@
             <p class="bandeng-address-text mb-1">{{ $address->address }}, {{ $address->city }}, {{ $address->province }}, {{ $address->postal_code }}</p>
             <p class="bandeng-address-text mb-2">Telepon: **{{ $address->phone }}**</p>
             <div class="d-flex justify-content-end">
-                <button class="btn bandeng-btn-secondary btn-sm me-2">Ubah</button>
-                <button class="btn bandeng-btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#delAddressModal" data-id="{{ $address->id }}">Hapus</button>
+                <button
+                    class="btn bandeng-btn-secondary btn-sm me-2"
+                    data-bs-toggle="modal"
+                    data-bs-target="#editAddressModal"
+                    data-id="{{ $address->id }}"
+                    data-label="{{ $address->label }}"
+                    data-name="{{ $address->recipient_name }}"
+                    data-phone="{{ $address->phone }}"
+                    data-city="{{ $address->city }}"
+                    data-province="{{ $address->province }}"
+                    data-postal="{{ $address->postal_code }}"
+                    data-address="{{ $address->address }}">
+                    Ubah
+                </button>
+                <button class=" btn bandeng-btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#delAddressModal" data-id="{{ $address->id }}">Hapus</button>
             </div>
         </div>
     </div>

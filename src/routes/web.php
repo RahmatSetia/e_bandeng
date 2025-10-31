@@ -39,8 +39,10 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/user/profile/update-phone/{id}', [UserController::class, 'updatePhoneByUserId'])->name('user.updatePhone');
     Route::post('/user/profile/add-phone/{id}', [UserController::class, 'addPhoneByUserId'])->name('user.addPhone');
 
+
     Route::post('/address/add', [UserController::class, 'addAddress'])->name('address.add');
     Route::post('/address/delete/{id}', [UserController::class, 'deleteById'])->name('address.delete');
+    Route::put('/address/{id}', [UserController::class, 'updateAddressById'])->name('address.update');
 
 
     // Cart Routes
