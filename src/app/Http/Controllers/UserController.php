@@ -167,6 +167,7 @@ class UserController extends Controller
         try {
 
             $validated = $request->validate([
+                'label'          => 'required|string|max:255',
                 'recipient_name' => 'required|string|max:255',
                 'phone'          => 'required|numeric|min_digits:10',
                 'address'        => 'required|string',

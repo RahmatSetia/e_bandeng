@@ -24,7 +24,7 @@ class UserAuthController extends Controller
 
         if (Auth::attempt([$fieldType => $request->username, 'password' => $request->password], $request->filled('remember'))) {
             $request->session()->regenerate();
-            return redirect()->intended(route('products'))->with('success', 'Selamat datang ' . $request->username . ' !!!');
+            return redirect()->intended(route('products.index'))->with('success', 'Selamat datang ' . $request->username . ' !!!');
         }
         return back()->with('error', 'Credentials salah, periksa Username dan Password anda!');
     }

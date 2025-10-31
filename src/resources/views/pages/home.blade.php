@@ -7,7 +7,7 @@
     <div class="text-center">
         <h1 class="display-4 fw-bold">Nikmati Kelezatan Oleh-Oleh Khas Semarang</h1>
         <p class="lead">Bandeng Presto Bu Darmono – Oleh-oleh legendaris Semarang</p>
-        <a href="{{ route('products') }}" class="btn btn-custom btn-lg mt-3">Belanja Sekarang</a>
+        <a href="{{ route('products.index') }}" class="btn btn-custom btn-lg mt-3">Belanja Sekarang</a>
     </div>
 </section>
 
@@ -16,7 +16,7 @@
     <div class="container text-center">
         <h2 class="mb-4">Produk Unggulan</h2>
         <div class="row g-4">
- 
+
             @foreach ($displayProducts as $display)
             <div class="col-md-4">
                 <div class="card h-100 shadow-sm">

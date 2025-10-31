@@ -7,8 +7,8 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item"><a class="nav-link" href={{ route('home') }}>Home</a></li>
-                <li class="nav-item"><a class="nav-link" href={{ route('products') }}>Produk</a></li>
-                <li class="nav-item"><a class="nav-link" href={{ route('cart') }}>Keranjang</a></li>
+                <li class="nav-item"><a class="nav-link" href={{ route('products.index') }}>Produk</a></li>
+                <li class="nav-item"><a class="nav-link" href={{ route('cart.index') }}>Keranjang</a></li>
                 <li class="nav-item"><a class="nav-link" href="#">Tentang Kami</a></li>
                 <li class="nav-item"><a class="nav-link" href="#">Kontak</a></li>
                 @if(Auth::check())
@@ -23,7 +23,7 @@
                         </li>
 
                         <li>
-                            <a href="{{ route('orders')}}" class="dropdown-item">Pesanan Saya</a>
+                            <a href="{{ route('orders.index')}}" class="dropdown-item">Pesanan Saya</a>
                         </li>
 
                         <li>

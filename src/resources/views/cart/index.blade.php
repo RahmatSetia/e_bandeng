@@ -1,10 +1,10 @@
 @extends('layouts.app')
 @section('content')
 <div class="container shadow-lg p-4 mt-4">
-    <h1>Your Cart</h1>
+    <h1>Keranjangmu</h1>
     @if($cartItems->isEmpty())
-    <p>Your cart is empty 
-        <a href="{{ route('products') }}" class="btn btn-primary">Beli Sekarang</a>
+    <p>Keranjangmu masih kosong
+        <a href="{{ route('products.index') }}" class="btn btn-primary">Beli Sekarang</a>
     </p>
     @else
     @foreach ($cartItems as $item)
@@ -37,7 +37,20 @@
 
                                     <div class="d-flex align-items-center justify-content-end bandeng-cart-actions">
                                         <i class="bi bi-heart bandeng-cart-icon me-2" title="Wishlist"></i>
-                                        <a href="{{ route('cart.remove', $item->id) }}" class="bi bi-trash bandeng-cart-icon me-3" title="Hapus"></a>
+
+                                        <form action="{{ route('cart.remove', $item->id) }}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button
+                                                type="submit"
+                                                class="btn border-0 p-0 m-0"
+                                                title="Hapus"
+                                                style="background: none;">
+
+                                                <i class="bi bi-trash bandeng-cart-icon me-3"></i>
+                                            </button>
+                                        </form>
+
 
                                         <div class="input-group bandeng-qty-input">
                                             <form action="{{ route('cart.qtyMinus', $item->id) }}" method="POST">

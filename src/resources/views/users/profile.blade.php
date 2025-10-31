@@ -256,6 +256,7 @@
         <div class="modal-content bandeng-modal-content">
             <form method="POST" id="deleteAddressForm">
                 @csrf
+                @method('DELETE')
                 <input type="hidden" name="address_id" id="deleteAddressId">
                 <div class="modal-header bandeng-modal-header">
                     <h5 class="modal-title bandeng-modal-title" id="delAddressModalLabel">
@@ -434,7 +435,7 @@
             const form = document.getElementById('deleteAddressForm');
 
             // Ganti action form secara dinamis
-            form.action = `/address/delete/${addressId}`;
+            form.action = `/address/${addressId}`;
         });
 
         const updateNameModal = document.getElementById('updateNameModal');

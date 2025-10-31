@@ -9,83 +9,109 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
+// ============================
+// Public Routes
+// ============================
 Route::get('/', [HomeController::class, 'home'])->name('home');
 
+// ============================
+// Guest Routes (Belum Login)
+// ============================
 Route::middleware('guest')->group(function () {
-    Route::get('/register', [RegisterController::class, 'create'])->name('register');
-    Route::post('/register', [RegisterController::class, 'store'])->name('register.store');
+    // Register
+    Route::controller(RegisterController::class)->group(function () {
+        Route::get('/register', 'create')->name('register');
+        Route::post('/register', 'store')->name('register.store');
+    });
 
-    Route::get('/login', [UserAuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [UserAuthController::class, 'store'])->name('login.store');
+    // Login
+    Route::controller(UserAuthController::class)->group(function () {
+        Route::get('/login', 'showLogin')->name('login');
+        Route::post('/login', 'store')->name('login.store');
+    });
 });
 
-// Authenticated routes - All users
+// ============================
+// Authenticated Routes (Semua User Login)
+// ============================
 Route::middleware(['auth'])->group(function () {
+
+    // Logout
     Route::post('/logout', [UserAuthController::class, 'destroy'])->name('logout');
 
-    // Products
-    Route::get('/products', [ProductController::class, 'index'])->name('products');
-    Route::get('/products/{id}', [ProductController::class, 'show'])->name('products.show');
+    // ========== PRODUCTS ==========
+    Route::prefix('products')->name('products.')->controller(ProductController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/{id}', 'show')->name('show');
+    });
 
-    //Orders
-    Route::get('/orders', [OrderController::class, 'index'])->name('orders');
+    // ========== ORDERS ==========
+    Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
 
-    // User Profile Routes
-    Route::get('/user/profile', [UserController::class, 'profile'])->name('user.profile');
-    Route::post('/user/profile/update-password', [UserController::class, 'updatePassword'])->name('user.updatePassword');
+    // ========== USER PROFILE ==========
+    Route::prefix('user/profile')->name('user.')->controller(UserController::class)->group(function () {
+        Route::get('/', 'profile')->name('profile');
 
-    Route::post('/user/profile/update-name/{id}', [UserController::class, 'updateName'])->name('user.updateName');
-    Route::post('/user/profile/update-email/{id}', [UserController::class, 'updateEmailByUserId'])->name('user.updateEmail');
-    Route::post('/user/profile/update-phone/{id}', [UserController::class, 'updatePhoneByUserId'])->name('user.updatePhone');
-    Route::post('/user/profile/add-phone/{id}', [UserController::class, 'addPhoneByUserId'])->name('user.addPhone');
+        // Update user info
+        Route::post('/update-password', 'updatePassword')->name('updatePassword');
+        Route::post('/update-name/{id}', 'updateName')->name('updateName');
+        Route::post('/update-email/{id}', 'updateEmailByUserId')->name('updateEmail');
+        Route::post('/update-phone/{id}', 'updatePhoneByUserId')->name('updatePhone');
+        Route::post('/add-phone/{id}', 'addPhoneByUserId')->name('addPhone');
+    });
 
+    // ========== ADDRESS ==========
+    Route::prefix('address')->name('address.')->controller(UserController::class)->group(function () {
+        Route::post('/add', 'addAddress')->name('add');
+        Route::delete('/{id}', 'deleteById')->name('delete'); // pakai DELETE
+        Route::put('/{id}', 'updateAddressById')->name('update');
+    });
 
-    Route::post('/address/add', [UserController::class, 'addAddress'])->name('address.add');
-    Route::post('/address/delete/{id}', [UserController::class, 'deleteById'])->name('address.delete');
-    Route::put('/address/{id}', [UserController::class, 'updateAddressById'])->name('address.update');
-
-
-    // Cart Routes
-    Route::get('/cart', [CartController::class, 'index'])->name('cart');
-    Route::post('/cart/add/{productId}', [CartController::class, 'addToCart'])->name('cart.add');
-    Route::put('/cart/qtyAdd/{itemId}', [CartController::class, 'qtyAdd'])->name('cart.qtyAdd');
-    Route::put('/cart/qtyMinus/{itemId}', [CartController::class, 'qtyMinus'])->name('cart.qtyMinus');
-    Route::get('/cart/remove/{itemId}', [CartController::class, 'removeFromCart'])->name('cart.remove');
-    Route::get('/cart/checkout', [CartController::class, 'checkout'])->name('cart.checkout');
+    // ========== CART ==========
+    Route::prefix('cart')->name('cart.')->controller(CartController::class)->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/add/{productId}', 'addToCart')->name('add');
+        Route::put('/qty/add/{itemId}', 'qtyAdd')->name('qtyAdd');
+        Route::put('/qty/minus/{itemId}', 'qtyMinus')->name('qtyMinus');
+        Route::delete('/remove/{itemId}', 'removeFromCart')->name('remove');
+        Route::get('/checkout', 'checkout')->name('checkout');
+    });
 });
 
-// User Only
+// ============================
+// Role-Based Routes
+// ============================
+
+// ---- User Only ----
 Route::middleware(['auth', 'role:user'])->group(function () {
-    // Route::get('/user/profile', [UserController::class, 'profile'])->name('user.profile');
-    Route::get('/test', function () {
-        return redirect()->back()->with('success', 'you are user');
+    Route::get('/test', fn() => redirect()->back()->with('success', 'You are user'));
+});
+
+// ---- Admin + Superadmin ----
+Route::middleware(['auth', 'role:admin,superadmin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        Route::get('/test', fn() => redirect()->back()->with('success', 'You are admin/superadmin'));
     });
-});
 
-// Admin routes (admin and superadmin can access)
-Route::middleware(['auth', 'role:admin,superadmin'])->prefix('admin')->name('admin.')->group(function () {
-    // Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
-    // Route::resource('users', AdminUserController::class);
-    // Route::get('/reports', [AdminController::class, 'reports'])->name('reports');
-    Route::get('/test', function () {
-        return redirect()->back()->with('success', 'you are admin and superadmin');
+// ---- Admin Middleware Alternative ----
+Route::middleware(['auth', 'admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
+        // Route tambahan khusus admin di sini
     });
-});
 
-// Alternative: Using 'admin' middleware (admin and superadmin)
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
-    // Route::get('/settings', [AdminController::class, 'settings'])->name('settings');
-});
+// ---- Superadmin Only ----
+Route::middleware(['auth', 'role:superadmin'])
+    ->prefix('superadmin')
+    ->name('superadmin.')
+    ->group(function () {
+        // Route khusus superadmin di sini
+    });
 
-// SuperAdmin only routes
-Route::middleware(['auth', 'role:superadmin'])->prefix('superadmin')->name('superadmin.')->group(function () {
-    // Route::get('/dashboard', [SuperAdminController::class, 'dashboard'])->name('dashboard');
-    // Route::resource('admins', SuperAdminController::class);
-    // Route::get('/system-settings', [SuperAdminController::class, 'systemSettings'])->name('system.settings');
-    // Route::get('/logs', [SuperAdminController::class, 'logs'])->name('logs');
-});
-
-// Alternative: Using 'superadmin' middleware
+// ---- Superadmin Middleware Alternative ----
 Route::middleware(['auth', 'superadmin'])->group(function () {
-    // Route::get('/superadmin/backups', [SuperAdminController::class, 'backups'])->name('superadmin.backups');
+    // Route tambahan superadmin lain
 });
