@@ -323,37 +323,47 @@ main {
 /* orders */
 /* Styling Halaman Orders (Frosted Glass) */
 .bandeng-order-card {
-    border: 1px solid #1d0655c2;
-    border-radius: 8px;
-    background-color: rgba(148, 163, 248, 0.274);
-    /* Card tetap putih agar mudah dibaca */
-    /* Tambahkan bayangan jika perlu, cth: box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); */
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.bandeng-order-card:hover {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
 }
 
 /* Header (Bagian Tanggal & Status) */
 .bandeng-order-header {
-    background-color: #510dee7c;
-    /* Latar belakang header abu-abu muda */
-    border-bottom: 1px solid #4938ac;
+    /* background-color: #510dee7c; */
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    /* border-bottom: 1px solid #4938ac; */
+    border-bottom: 1px solid #dee2e6;
     font-size: 0.85rem;
     padding: 0.75rem 1.25rem;
-    color: #fdfcfc;
-    /* Warna teks gelap */
+    /* color: #fdfcfc; */
+    color: white;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
 }
 
 /* Badge Status Selesai */
 .bandeng-status-badge {
-    background-color: #fdfdfdbb;
-    /* Latar belakang hijau sangat muda */
-    color: #460080;
+    background-color: #e6ffed;
+    /* Latar belakang hijau lembut (Success) */
+    color: #28a745;
     /* Teks hijau gelap */
-    padding: 0.3em 0.6em;
-    border-radius: 4px;
-    font-weight: bold;
+    padding: 0.4em 0.8em;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.8rem;
 }
 
 .bandeng-order-id {
-    color: #999;
+    color: #6c757d;
     font-style: italic;
 }
 
@@ -369,46 +379,49 @@ main {
 }
 
 .bandeng-product-thumb {
-    width: 60px;
-    height: 60px;
+    width: 70px;
+    height: 70px;
     object-fit: cover;
-    border-radius: 4px;
+    border-radius: 8px;
+    border: 1px solid #eee;
 }
 
 .bandeng-product-name {
-    color: rgb(234, 227, 247);
-    font-size: 0.95rem;
-    line-height: 1.3;
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
 }
 
 .bandeng-product-qty-price {
     font-size: 0.8rem;
-    color: rgba(202, 202, 202, 0.658);
-    /* Warna abu-abu yang lebih netral */
+    color: rgba(245, 245, 245, 0.808)
+        /* Warna abu-abu yang lebih netral */
 }
 
 .bandeng-total-label {
-    font-size: 0.8rem;
-    color: #999;
+    font-size: 0.85rem;
+    color: #f1f1f1;
     margin-bottom: 0;
 }
 
 .bandeng-total-price {
-    color: #f7f4f4b0;
-    font-size: 1.2rem;
+    color: #ffffff;
+    font-size: 1.3rem;
     font-weight: bold;
 }
 
 /* Actions (Tombol) */
 .bandeng-order-actions {
-    border-top: 1px solid rgba(148, 163, 248, 0.705);
+    border-top: 1px solid #dee2e6; 
+    padding: 1rem 1.5rem;
 }
 
 .bandeng-action-link {
     font-size: 0.9rem;
     font-weight: 500;
     text-decoration: none;
-    color: #2423239c !important;
+    color: rgba(0, 0, 0, 0.550) !important;
 }
 
 /* Tombol Ulas (Outline) */
@@ -577,7 +590,8 @@ main {
     font-weight: 500;
     transition: all 0.2s ease;
     padding: 0.75rem 0.5rem;
-    border-radius: 0; /* Hilangkan border radius bawaan list group */
+    border-radius: 0;
+    /* Hilangkan border radius bawaan list group */
 }
 
 .bandeng-profile-list-group .list-group-item:hover {
@@ -587,11 +601,12 @@ main {
 
 .bandeng-list-item-tab.active {
     /* Tampilan menu yang sedang aktif */
-    background: rgba(255, 255, 255, 0.15) !important; 
+    background: rgba(255, 255, 255, 0.15) !important;
     color: white !important;
-    border-left: 4px solid #0087ff !important; /* Garis Biru sebagai penanda aktif */
+    border-left: 4px solid #0087ff !important;
+    /* Garis Biru sebagai penanda aktif */
     /* Hapus border radius agar terlihat seperti tab vertikal */
-    border-radius: 0 !important; 
+    border-radius: 0 !important;
     font-weight: 700;
 }
 
@@ -613,7 +628,8 @@ main {
 }
 
 .bandeng-address-badge {
-    background-color: #4c66ff; /* Biru primary */
+    background-color: #4c66ff;
+    /* Biru primary */
     color: white;
     font-weight: normal;
     font-size: 0.75rem;
@@ -661,11 +677,11 @@ main {
 
 .bandeng-modal-content {
     /* Efek Frosted Glass untuk Modal */
-    background: rgba(255, 255, 255, 0.15); 
+    background: rgba(255, 255, 255, 0.15);
     backdrop-filter: blur(15px);
     border-radius: 15px;
     border: 1px solid rgba(255, 255, 255, 0.2);
-    color: white; 
+    color: white;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
 }
 
@@ -680,7 +696,8 @@ main {
 
 /* Tombol Close di Header (X) */
 .bandeng-btn-close {
-    filter: invert(1) grayscale(100%) brightness(200%); /* Membuat ikon 'X' berwarna putih */
+    filter: invert(1) grayscale(100%) brightness(200%);
+    /* Membuat ikon 'X' berwarna putih */
     opacity: 0.8;
 }
 

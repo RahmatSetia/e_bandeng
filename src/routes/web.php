@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Auth\UserAuthController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\UserController;
@@ -47,6 +48,8 @@ Route::middleware(['auth'])->group(function () {
 
     // ========== ORDERS ==========
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('/orders/success/{order}', [OrderController::class, 'success'])->name('orders.success');
+
 
     // ========== USER PROFILE ==========
     Route::prefix('user/profile')->name('user.')->controller(UserController::class)->group(function () {
@@ -74,8 +77,13 @@ Route::middleware(['auth'])->group(function () {
         Route::put('/qty/add/{itemId}', 'qtyAdd')->name('qtyAdd');
         Route::put('/qty/minus/{itemId}', 'qtyMinus')->name('qtyMinus');
         Route::delete('/remove/{itemId}', 'removeFromCart')->name('remove');
-        Route::get('/checkout', 'checkout')->name('checkout');
+        // Route::get('/checkout', 'checkout')->name('checkout');
     });
+
+    Route::post('/checkout', [CheckoutController::class, 'checkout'])->name('cart.checkout');
+    Route::get('/checkout/show', [CheckoutController::class, 'show'])->name('checkout.show');
+    Route::post('/checkout/confirm', [CheckoutController::class, 'confirm'])->name('checkout.confirm');
+
 });
 
 // ============================

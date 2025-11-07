@@ -16,4 +16,9 @@ class OrderController extends Controller
         $orders = Orders::with('orderItems.product')->where('user_id', auth()->id())->get();
         return view('orders.index', compact('orders'));
     }
+
+    public function success(Orders $order)
+    {
+        return view('orders.success', compact('order'));
+    }
 }

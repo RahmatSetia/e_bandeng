@@ -60,16 +60,25 @@ class CartController extends Controller
             if ($item->quantity + 1 <= $product->stock) {
                 $item->quantity += 1;
                 $item->save();
-                return redirect()->route('cart.index')->with('success', 'Jumlah produk di keranjang bertambah!');
+                return response()->json([
+                    'success' => true,
+                    'quantity' => $item->quantity,
+                    'message' => 'Jumlah produk di keranjang bertambah!'
+                ]);
             } else {
-                return redirect()->route('cart.index')->with('error', 'Stok produk tidak mencukupi!');
+                return response()->json([
+                    'success' => false,
+                    'quantity' => $item->quantity,
+                    'message' => 'Stok produk tidak mencukupi!'
+                ]);
             }
         } else {
-            return redirect()->route('cart.index')->with('error', 'Produk tidak ditemukan di keranjang!');
+            return response()->json([
+                'success' => false,
+                'message' => 'Produk tidak ditemukan di keranjang!'
+            ]);
         }
     }
-
-
     public function qtyMinus($itemId)
     {
         $item = Cart::find($itemId);
@@ -77,12 +86,24 @@ class CartController extends Controller
             if ($item->quantity > 1) {
                 $item->quantity -= 1;
                 $item->save();
-                return redirect()->route('cart.index')->with('success', 'Jumlah produk di keranjang berkurang!');
+                return response()->json([
+                    'success' => true,
+                    'quantity' => $item->quantity,
+                    'message' => 'Jumlah produk di keranjang berkurang!'
+                ]);
             } else {
-                return redirect()->route('cart.index')->with('error', 'Jumlah produk tidak bisa kurang dari 1!');
+                return response()->json([
+                    'success' => false,
+                    'quantity' => $item->quantity,
+                    'message' => 'Jumlah produk tidak bisa kurang dari 1!'
+                ]);
             }
         } else {
-            return redirect()->route('cart.index')->with('error', 'Produk tidak ditemukan di keranjang!');
+            return response()->json([
+                'success' => false,
+                'quantity' => $item->quantity,
+                'message' => 'Produk tidak ditemukan di keranjang!'
+            ]);
         }
     }
 
@@ -91,9 +112,15 @@ class CartController extends Controller
         $item = Cart::find($itemId);
         if ($item && $item->user_id == auth()->id()) {
             $item->delete();
-            return redirect()->route('cart.index')->with('success', 'Produk dihapus dari keranjang!');
+            return response()->json([
+                'success' => true,
+                'message' => 'Produk dihapus dari keranjang!'
+            ]);
         } else {
-            return redirect()->route('cart.index')->with('error', 'Produk tidak ditemukan di keranjang!');
+            return response()->json([
+                'success' => false,
+                'message' => 'Produk tidak ditemukan di keranjang!'
+            ]);
         }
     }
 
@@ -107,4 +134,6 @@ class CartController extends Controller
         $user = User::find($userId);
         return view('cart.checkout', compact('addresses', 'user'));
     }
+
+    // public func
 }

@@ -12,7 +12,7 @@
             @endif
 
             @foreach ($orders as $order)
-            <div class="container my-1">
+            <div class="container my-3">
                 <div class="row justify-content-center">
                     <div class="col">
                         <div class="card bandeng-order-card shadow-sm">
