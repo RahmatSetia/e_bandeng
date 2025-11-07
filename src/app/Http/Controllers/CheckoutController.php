@@ -58,6 +58,7 @@ class CheckoutController extends Controller
 
     public function confirm(Request $request)
     {
+        // dd($request);
         $user = auth()->user();
 
         DB::beginTransaction();
@@ -70,7 +71,7 @@ class CheckoutController extends Controller
                 'status' => 'pending',
                 'payment_method' => $request->input('payment_method'),
                 'payment_status' => 'unpaid',
-                'shipping_address' => $request->input('shipping_address'),
+                'shipping_address_id' => $request->input('shipping_address_id'),
                 'notes' => $request->input('notes') ?? '-',
             ]);
 

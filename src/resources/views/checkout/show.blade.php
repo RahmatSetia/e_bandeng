@@ -94,7 +94,7 @@
 
                     {{-- Hidden input untuk data --}}
                     <input type="hidden" name="total_price" value="{{ $total + $ongkir }}">
-                    <input type="hidden" name="shipping_address" id="shipping_address_input" value="">
+                    <input type="hidden" name="shipping_address_id" id="shipping_address_input" value="">
                     <input type="hidden" name="products" value="{{ json_encode($products) }}">
                     <input type="hidden" name="items" value="{{ json_encode($items) }}">
 
