@@ -11,7 +11,7 @@
     </p>
     @else
 
-    <form id="cartForm" method="POST" action="{{ route('cart.checkout') }}">
+    <form id="cartForm" method="POST" action="{{ route('checkout.cart') }}">
         @csrf
 
         @foreach ($cartItems as $item)

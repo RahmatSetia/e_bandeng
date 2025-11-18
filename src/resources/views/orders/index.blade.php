@@ -9,6 +9,9 @@
             <h2>Daftar Transaksi</h2>
             @if ($orders->isEmpty())
             <p>Tidak ada transaksi tersedia.</p>
+            <a class="btn bandeng-btn-primary" href="{{ route('products.index') }}">
+                Beli Sekarang
+            </a>
             @endif
 
             @foreach ($orders as $order)

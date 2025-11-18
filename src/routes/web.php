@@ -5,6 +5,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Auth\UserAuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\UserController;
@@ -14,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 // Public Routes
 // ============================
 Route::get('/', [HomeController::class, 'home'])->name('home');
+Route::get('/about', fn() => view('pages.about'))->name('about');
 
 // ============================
 // Guest Routes (Belum Login)
@@ -80,10 +82,11 @@ Route::middleware(['auth'])->group(function () {
         // Route::get('/checkout', 'checkout')->name('checkout');
     });
 
-    Route::post('/checkout', [CheckoutController::class, 'checkout'])->name('cart.checkout');
-    Route::get('/checkout/show', [CheckoutController::class, 'show'])->name('checkout.show');
-    Route::post('/checkout/confirm', [CheckoutController::class, 'confirm'])->name('checkout.confirm');
-
+    Route::prefix('checkout')->name('checkout.')->controller(CheckoutController::class)->group(function () {
+        Route::post('/', 'checkout')->name('cart');
+        Route::get('/show',  'show')->name('show');
+        Route::post('/confirm',  'confirm')->name('confirm');
+    });
 });
 
 // ============================
@@ -107,8 +110,19 @@ Route::middleware(['auth', 'role:admin,superadmin'])
 Route::middleware(['auth', 'admin'])
     ->prefix('admin')
     ->name('admin.')
+    ->controller(ProductController::class)
     ->group(function () {
-        // Route tambahan khusus admin di sini
+        Route::post('/add', 'addProduct')->name('addProduct');
+        Route::delete('remove/{itemId}', 'removeProduct')->name('removeProduct');
+        Route::get('/test', fn() => redirect()->back()->with('success', 'You are admin'));
+    });
+
+Route::middleware(['auth', 'admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->controller(DashboardController::class)
+    ->group(function () {
+        Route::get('/dashboard', 'index')->name('dashboard');
     });
 
 // ---- Superadmin Only ----

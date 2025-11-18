@@ -413,7 +413,7 @@ main {
 
 /* Actions (Tombol) */
 .bandeng-order-actions {
-    border-top: 1px solid #dee2e6; 
+    border-top: 1px solid #dee2e6;
     padding: 1rem 1.5rem;
 }
 
@@ -722,5 +722,50 @@ main {
 
 .bandeng-modal-btn-close:hover {
     background: rgba(255, 255, 255, 0.3);
+    color: white;
+}
+
+
+/* --- Form Select Floating Glassy --- */
+
+.form-floating .form-select {
+    /* Glassmorphism Effect pada input/select */
+    background-color: rgba(255, 255, 255, 0.3);
+    /* Latar semi-transparan */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    /* Border terang */
+    color: white;
+    /* Teks harus putih */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form-floating .form-select:focus {
+    background-color: rgba(255, 255, 255, 0.3);
+    border-color: whitesmoke;
+    color: white;
+}
+
+/* Label harus berwarna putih agar terlihat di latar belakang gelap */
+.form-floating>label {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Mengubah style saat label mengambang di atas */
+.form-floating>.form-select:focus~label,
+.form-floating>.form-select:not(.placeholder-shown)~label {
+    color: black;
+    /* Warna branding saat aktif */
+    opacity: 1;
+    transform: scale(0.85) translateY(-0.5rem) translateX(0.15rem);
+}
+
+/* Opsi di dalam Select harus diperhatikan agar tetap mudah dibaca */
+/* Biasanya browser menampilkan dropdown SELECT native, tapi kita bisa memaksa styling pada <option> */
+.form-select option {
+    /* Opsi biasanya muncul di luar konteks glassy, jadi gunakan latar belakang gelap solid */
+    background-color: #343a40;
+    /* Latar belakang gelap untuk keterbacaan */
     color: white;
 }
