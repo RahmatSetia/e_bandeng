@@ -71,13 +71,27 @@
                                 </tr>
                             </thead>
                             <tbody>
+                                @foreach ($orders as $order)
                                 <tr>
-                                    <td>#ORD001</td>
-                                    <td>Budi Santoso</td>
-                                    <td>Rp 250.000</td>
-                                    <td><span class="badge text-bg-warning">Diproses</span></td>
+                                    <td>#ORD00{{ $order->id }}</td>
+                                    <td>{{ $order->user->full_name }}</td>
+                                    <td>Rp {{ number_format($order->total_price, 0, ',', '.') }}</td>
+                                    <td>
+                                        @switch($order->payment_status)
+                                        @case('unpaid')
+                                        <span class="badge text-bg-secondary">Pending</span>
+                                        @break
+                                        @case('refunded')
+                                        <span class="badge text-bg-warning">Dikembalikan</span>
+                                        @break
+                                        @case('paid')
+                                        <span class="badge text-bg-success">Selesai</span>
+                                        @endswitch
+                                    </td>
                                     <td><a href="#" class="btn btn-sm btn-outline-secondary">Detail</a></td>
                                 </tr>
+                                @endforeach
+
                                 <tr>
                                     <td>#ORD002</td>
                                     <td>Siti Rahayu</td>

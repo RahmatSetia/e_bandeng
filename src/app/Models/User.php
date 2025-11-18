@@ -52,6 +52,12 @@ class User extends Authenticatable
         ];
     }
 
+    public function orders()
+    {
+        return $this->hasMany(Orders::class, 'user_id', 'id');
+    }
+
+
     // Check if user has specific role
     public function hasRole(string $role): bool
     {

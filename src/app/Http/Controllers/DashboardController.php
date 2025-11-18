@@ -11,7 +11,11 @@ class DashboardController extends Controller
     {
         $amountOrders = Orders::sum('total_price');
         $totalOrders = Orders::count();
-        $orders = Orders::all();
-        return view('pages.dashboard', compact('amountOrders', 'totalOrders'));
+        //get 10 newest order
+        $orders = Orders::all()->take(10)->sortByDesc('created_at');
+        // $order = Orders::find(10);
+        // $user = $order->user;
+        // dd($user->full_name);
+        return view('pages.dashboard', compact('amountOrders', 'totalOrders', 'orders'));
     }
 }

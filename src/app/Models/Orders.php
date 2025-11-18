@@ -9,6 +9,11 @@ class Orders extends Model
     protected $table = 'orders';
     protected $fillable = ['user_id', 'order_date', 'total_price', 'status', 'payment_method', 'payment_status', 'shipping_address_id', 'notes'];
 
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id', 'id');
+    }
+
     public function orderItems()
     {
         return $this->hasMany(OrderItems::class, 'order_id', 'id');
