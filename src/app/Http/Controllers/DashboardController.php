@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Orders;
+use App\Models\Products;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -16,6 +17,8 @@ class DashboardController extends Controller
         // $order = Orders::find(10);
         // $user = $order->user;
         // dd($user->full_name);
-        return view('pages.dashboard', compact('amountOrders', 'totalOrders', 'orders'));
+        $products = Products::all();
+        $productLowStock = Products::where('stock', '<=', 5)->count();
+        return view('pages.dashboard', compact('amountOrders', 'totalOrders', 'orders', 'products', 'productLowStock'));
     }
 }
