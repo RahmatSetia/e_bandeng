@@ -13,7 +13,7 @@
                 @endrole
                 <li class="nav-item"><a class="nav-link" href="{{ route('products.index') }}">Produk</a></li>
                 <li class="nav-item"><a class="nav-link" href="{{ route('about') }}">Tentang Kami</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">Kontak</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ route('contact') }}">Kontak</a></li>
 
                 @auth
                 <li class="nav-item"><a class="nav-link" href="{{ route('cart.index') }}">Keranjang</a></li>

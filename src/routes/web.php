@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Route;
 // ============================
 Route::get('/', [HomeController::class, 'home'])->name('home');
 Route::get('/about', fn() => view('pages.about'))->name('about');
+Route::get('/contact', fn() => view('pages.contact'))->name('contact');
 
 // ============================
 // Guest Routes (Belum Login)
