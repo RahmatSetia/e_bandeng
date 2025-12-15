@@ -13,7 +13,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('orders', function (Blueprint $table) {
-            $table->renameColumn('shipping_address_old', 'shipping_address_id');
+            // $table->dropColumn('shipping_address');
+            $table->renameColumn('shipping_address', 'shipping_address_id');
+            $table->integer('shipping_address_id')->change();
         });
     }
 

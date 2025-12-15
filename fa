@@ -1,0 +1,33 @@
+* [33m877ee0e[m[33m ([m[1;36mHEAD -> [m[1;32mmaster[m[33m, [m[1;31morigin/master[m[33m)[m cleaning dashboard page
+* [33m2bb99f2[m dashboard page
+* [33mac2bb46[m add dashboard page
+* [33m3a7f0b0[m add feature CRUD admin
+* [33m9223886[m fixing bug shipping address id
+* [33ma5e8dd1[m checkout function
+* [33m5be40e6[m rebuild route more readable
+* [33me877dc8[m add fitur update address
+* [33m580eb4e[m add fitur update email
+* [33m1e71986[m crud biodata user
+* [33macaa4eb[m delete address by id
+* [33m5b71ef2[m clausa addresses == null
+* [33m8a82ae2[m delete alamat user berdasasrkan id alamat
+* [33m753115f[m add login with role
+* [33m2ef0049[m users: add role, remove address,
+* [33mcaa7871[m login as admin
+* [33mde9b980[m styling img
+* [33m66ec625[m home page product
+* [33m7e7149f[m adding notif
+* [33md22a03b[m slicing users view
+* [33md32e75b[m add view chart.checkout
+* [33md803c27[m function button + - qty
+* [33mfa8b10d[m styling product
+* [33mba73820[m sicky footer
+* [33mf1c369f[m menu cart
+* [33m3c68f38[m get orders
+* [33m88dcfc8[m get one product, product categories
+* [33m84d36c1[m add fitur products. view, model, migrations, controller
+* [33m5a05df0[m add fungsi login
+* [33mcdf2f0f[m glass style css
+* [33m8ba6802[m styling login page
+* [33m88bf25d[m initial commit
+* [33mfc87513[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m)[m Initial commit
