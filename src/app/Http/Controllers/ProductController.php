@@ -36,7 +36,7 @@ class ProductController extends Controller
 
         $file = $request->file('image');
         $imageName = uniqid();
-        $destination = public_path('images/products/' . $imageName . 'jpg');
+        $destination = public_path('images/products/' . $imageName . '.jpg');
 
         $source = imagecreatefrompng($file);
 
