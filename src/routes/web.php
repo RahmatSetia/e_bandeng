@@ -86,6 +86,7 @@ Route::middleware(['auth'])->group(function () {
     Route::prefix('checkout')->name('checkout.')->controller(CheckoutController::class)->group(function () {
         Route::post('/', 'checkout')->name('cart');
         Route::get('/show',  'show')->name('show');
+        Route::post('/buyNow',  'buyNow')->name('buyNow');
         Route::post('/confirm',  'confirm')->name('confirm');
     });
 });

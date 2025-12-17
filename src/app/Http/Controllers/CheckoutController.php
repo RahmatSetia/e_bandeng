@@ -56,6 +56,33 @@ class CheckoutController extends Controller
         ));
     }
 
+    public function buyNow(Request $request)
+    {
+        $user_id = auth()->user()->id;
+        $addresses = UserAddresses::where('user_id', $user_id)
+            ->orderBy('id', 'desc')
+            ->get();
+
+        // Ambil produk berdasarkan ID
+        $product = Products::find($request->input('product_id'));
+        $products = collect([$product]);
+
+        $items = [[
+            'id' => $product->id,
+            'qty' => 1,
+            'price' => $product->price,
+        ]];
+
+        $total = $product->price;
+
+        return view('checkout.show', compact(
+            'items',
+            'total',
+            'addresses',
+            'products'
+        ));
+    }
+
     public function confirm(Request $request)
     {
         // dd($request);

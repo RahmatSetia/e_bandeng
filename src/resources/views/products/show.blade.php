@@ -26,11 +26,23 @@
                         </div>
 
                         <div class="gap-2" style="display: flex; justify-content: space-between;">
-                            <button class="btn btn-beli-sekarang" type="button">Beli Sekarang</button>
+
+                            <form action="{{ route('checkout.buyNow') }}" method="POST">
+                                @csrf
+                                <input type="hidden" name="product_id" value="{{ $product->id }}">
+                                <button class="btn btn-beli-sekarang" type="submit">
+                                    Beli Sekarang
+                                </button>
+                            </form>
+
                             <form class="d-inline" action="{{ route('cart.add', $product->id) }}" method="POST">
                                 @csrf
-                                <button class="btn btn-keranjang" type="submit">Tambah ke Keranjang</button>
+                                <button class="btn btn-keranjang" type="submit">
+                                    Tambah ke Keranjang
+                                </button>
+                                  
                             </form>
+
                         </div>
                     </div>
                 </div>

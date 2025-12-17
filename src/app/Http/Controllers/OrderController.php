@@ -13,7 +13,7 @@ class OrderController extends Controller
     public function index()
     {
         //get orders filter by user.
-        $orders = Orders::with('orderItems.product')->where('user_id', auth()->id())->get();
+        $orders = Orders::with('orderItems.product')->where('user_id', auth()->id())->orderByDesc('created_at')->get();
         return view('orders.index', compact('orders'));
     }
 
