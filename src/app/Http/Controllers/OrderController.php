@@ -64,14 +64,4 @@ class OrderController extends Controller
             'products'
         ));
     }
-
-    public function showAlternative($orderId)
-    {
-        return view('orders.orderDetails-v2', compact('orderId'));
-    }
-
-    public function showAlternative2($orderId)
-    {
-        return view('orders.orderDetails-v3', compact('orderId'));
-    }
 }

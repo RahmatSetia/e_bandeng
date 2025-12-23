@@ -61,12 +61,7 @@
                                 </div>
 
                                 <div class="d-flex justify-content-end align-items-center mt-3 pt-3 bandeng-order-actions">
-                                    <a href="{{ route('orders.show', $order->id) }}" class="btn btn-link bandeng-action-link me-3 p-0">Lihat Detail Transaksi</a>
-                                    <button class="btn bandeng-btn-ulas me-2">Ulas</button>
-                                    <button class="btn bandeng-btn-beli-lagi me-2">Beli Lagi</button>
-                                    <button class="btn btn-outline-secondary bandeng-more-options-btn" type="button">
-                                        <i class="fas fa-ellipsis-h"></i>
-                                    </button>
+                                    <a href="{{ route('orders.show', $order->id) }}" class="btn bandeng-btn-ulas">Lihat Detail Transaksi</a>
                                 </div>
                             </div>
                         </div>

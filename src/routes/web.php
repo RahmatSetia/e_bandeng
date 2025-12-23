@@ -53,8 +53,6 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/success/{order}', [OrderController::class, 'success'])->name('orders.success');
     Route::get('/order/{order}', [OrderController::class, 'show'])->name('orders.show');
-    Route::get('/orders/{order}/v2', [OrderController::class, 'showAlternative'])->name('orders.show.v2');
-    Route::get('/orders/{order}/v3', [OrderController::class, 'showAlternative2'])->name('orders.show.v3');
 
 
     // ========== USER PROFILE ==========
