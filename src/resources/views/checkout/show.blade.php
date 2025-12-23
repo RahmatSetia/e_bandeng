@@ -13,7 +13,7 @@
                     </div>
                     <div class="col-md-2">
                         <div class="d-grid gap-2">
-                            <button type="button" class="btn btn-primary border-1" data-bs-toggle="modal" data-bs-target="#chooseAddressModal">
+                            <button type="button" class="btn btn-primary border" data-bs-toggle="modal" data-bs-target="#chooseAddressModal">
                                 Pilih
                             </button>
                         </div>
