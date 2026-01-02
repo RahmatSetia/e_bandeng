@@ -135,6 +135,29 @@ main {
     border-color: #ffcccc;
 }
 
+.form-select {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+}
+
+.form-select::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.form-select:focus {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.6);
+    box-shadow: none;
+    color: white;
+}
+
+.form-select.is-invalid {
+    border-color: #ffcccc;
+}
+
 .btn-custom:hover {
     /* Sedikit perubahan gradien saat hover */
     background: linear-gradient(to right, #0087ff, #4c66ff);

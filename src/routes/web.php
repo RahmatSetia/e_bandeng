@@ -67,6 +67,14 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/add-phone/{id}', 'addPhoneByUserId')->name('addPhone');
     });
 
+    // fetch address
+    Route::get('/api/provinces', [UserController::class, 'getProvinces']);
+    Route::get('/api/cities/{provinceId}', [UserController::class, 'getCities']);
+    Route::get('/api/districts/{cityId}', [UserController::class, 'getDistricts']);
+    Route::get('/api/subdistricts/{districtId}', [UserController::class, 'getSubdistricts']);
+    Route::get('/api/postal-code/{subdistrictId}', [UserController::class, 'getPostalCode']);
+
+
     // ========== ADDRESS ==========
     Route::prefix('address')->name('address.')->controller(UserController::class)->group(function () {
         Route::post('/add', 'addAddress')->name('add');

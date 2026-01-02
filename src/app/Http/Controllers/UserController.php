@@ -2,19 +2,33 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CodeCity;
+use App\Models\CodeDistrict;
+use App\Models\CodePostal;
+use App\Models\CodeProvince;
+use App\Models\CodeSubDistrict;
 use App\Models\User;
 use App\Models\UserAddresses as Address;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Validator;
+use League\CommonMark\Extension\CommonMark\Node\Inline\Code;
 
 class UserController extends Controller
 {
     public function profile()
     {
+        $province = CodeProvince::pluck('province_name', 'province_id');
+
         $user = auth()->user();
         $addresses = Address::where('user_id', $user->id)->get();
-        return view('users.profile', compact('user', 'addresses'));
+        // dd($addresses);
+        return view('users.profile', compact(
+            'user',
+            'addresses',
+            'province'
+        ));
     }
 
     //update name
@@ -138,11 +152,19 @@ class UserController extends Controller
             'label' => 'required|string|max:100',
             'recipient_name' => 'required|string|max:100',
             'phone' => 'required|string|max:20',
-            'province' => 'required|string|max:100',
-            'city' => 'required|string|max:100',
-            'postal_code' => 'required|string|max:10',
+            'province_id' => 'required',
+            'city_id' => 'required',
+            'district_id' => 'required',
+            'subdistrict_id' => 'required',
+            'postal_code' => 'required',
             'address' => 'required|string|max:500',
         ]);
+
+        $provinceName = CodeProvince::where('province_id', $request->province_id)->value('province_name');
+        $cityName = CodeCity::where('city_id', $request->city_id)->value('city_name');
+        $districtName = CodeDistrict::where('district_id', $request->district_id)->value('district_name');
+        $subdistrictName = CodeSubDistrict::where('subdistrict_id', $request->subdistrict_id)->value('subdistrict_name');
+        $postal_code = CodePostal::where('subdistrict_id', $request->subdistrict_id)->value('postal_code');
 
         $user = auth()->user();
 
@@ -151,12 +173,20 @@ class UserController extends Controller
             'label' => $request->label,
             'recipient_name' => $request->recipient_name,
             'phone' => $request->phone,
-            'province' => $request->province,
-            'city' => $request->city,
-            'postal_code' => $request->postal_code,
             'address' => $request->address,
-        ]);
 
+            'province_id' => (int) $request->province_id,
+            'city_id' => (int) $request->city_id,
+            'district_id' => (int) $request->district_id,
+            'subdistrict_id' => (int) $request->subdistrict_id,
+
+            'province' => $provinceName,
+            'city' => $cityName,
+            'district' => $districtName,
+            'subdistrict' => $subdistrictName,
+
+            'postal_code' => $postal_code,
+        ]);
         return redirect()->back()->with('success', 'Alamat baru berhasil ditambahkan.');
     }
 
@@ -164,15 +194,22 @@ class UserController extends Controller
     public function updateAddressById(Request $request, $id)
     {
         $address = Address::find($id);
+
+        $subdistrictName = CodeSubDistrict::where('subdistrict_id', $request->subdistrict_id)->value('subdistrict_name');
+        $districtName = CodeDistrict::where('district_id', $request->district_id)->value('district_name');
+        $cityName = CodeCity::where('city_id', $request->city_id)->value('city_name');
+        $provinceName = CodeProvince::where('province_id', $request->province_id)->value('province_name');
         try {
 
-            $validated = $request->validate([
+            $request->validate([
                 'label'          => 'required|string|max:255',
                 'recipient_name' => 'required|string|max:255',
                 'phone'          => 'required|numeric|min_digits:10',
                 'address'        => 'required|string',
-                'city'           => 'required|string',
-                'province'       => 'required|string',
+                'subdistrict_id' => 'required|integer',
+                'district_id'    => 'required|integer',
+                'city_id'        => 'required|integer',
+                'province_id'    => 'required|integer',
                 'postal_code'    => 'required|string|min:5|max:10',
             ], [
                 // Custom messages
@@ -181,19 +218,69 @@ class UserController extends Controller
                 'phone.numeric'           => 'Nomor telepon harus berupa angka.',
                 'phone.min_digits'        => 'Nomor telepon minimal 10 angka.',
                 'address.required'        => 'Alamat wajib diisi.',
+                'subdistrict.required'    => 'Desa wajib diisi.',
+                'district.required'       => 'Kecamatan wajib diisi.',
                 'city.required'           => 'Kota wajib diisi.',
                 'province.required'       => 'Provinsi wajib diisi.',
                 'postal_code.required'    => 'Kode pos wajib diisi.',
                 'postal_code.min'         => 'Kode pos minimal 5 karakter.',
             ]);
 
-            $address->update($validated);
+            $address->update([
+                'label' => $request->label,
+                'recipient_name' => $request->recipient_name,
+                'phone' => $request->phone,
+                'province_id' => $request->province_id,
+                'province' => $provinceName,
+                'city_id' => $request->city_id,
+                'city' => $cityName,
+                'district_id' => $request->district_id,
+                'district' => $districtName,
+                'subdistrict_id' => $request->subdistrict_id,
+                'subdistrict' => $subdistrictName,
+                'postal_code' => $request->postal_code,
+                'address' => $request->address,
+            ]);
 
             return redirect()->back()->with('success', 'Alamat berhasil diperbarui!');
         } catch (\Illuminate\Validation\ValidationException $e) {
             $firstError = collect($e->errors())->flatten()->first();
             return redirect()->back()->with('error', $firstError);
         }
+    }
+
+    public function getProvinces()
+    {
+        return CodeProvince::all()
+            ->pluck('province_name', 'province_id');
+    }
+
+    public function getCities($provinceId)
+    {
+        return CodeCity::where('province_id', $provinceId)
+            ->pluck('city_name', 'city_id');
+    }
+
+    public function getDistricts($cityId)
+    {
+        return CodeDistrict::where('city_id', $cityId)
+            ->pluck('district_name', 'district_id');
+    }
+
+    public function getSubdistricts($districtId)
+    {
+        return CodeSubDistrict::where('district_id', $districtId)
+            ->pluck('subdistrict_name', 'subdistrict_id');
+    }
+
+    public function getPostalCode($subdistrictId)
+    {
+        $postal = CodePostal::where('subdistrict_id', $subdistrictId)
+            ->value('postal_code');
+
+        return response()->json([
+            'postal_code' => $postal
+        ]);
     }
 
     // delete address by id.

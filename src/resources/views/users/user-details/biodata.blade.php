@@ -39,10 +39,10 @@
 
         <div class="row mb-3 align-items-center">
             <div class="col-md-3">
-                <label for="email" class="col-form-label bandeng-form-label pt-2">Email</label>
+                <span for="email-label" class="col-form-label bandeng-form-label pt-2">Email</span>
             </div>
             <div class="col-md-5">
-                <p type="email" class="form-control bandeng-form-control" id="email">{{ $user->email }}</p>
+                <p aria-labelledby="email-label" class="form-control bandeng-form-control">{{ $user->email }}</p>
             </div>
             @if ($user->email == null)
             <div class="col">
@@ -57,14 +57,10 @@
 
         <div class="row mb-3 align-items-center">
             <div class="col-md-3">
-                <label for="phone" class="bandeng-form-label">Nomor HP</label>
+                <span id="phone-label" class="bandeng-form-label">Nomor HP</span>
             </div>
             <div class="col-md-5">
-                @if ($user->phone != null)
-                <p type="tel" class="form-control bandeng-form-control" id="phone" name="phone">0{{ $user->phone }}</p>
-                @else
-                <p type="tel" class="form-control bandeng-form-control" id="phone" name="phone">-</p>
-                @endif
+                <p aria-labelledby="phone-label" class="form-control bandeng-form-control">{{ $user->phone ? '0'.$user->phone : '-' }}</p>
             </div>
 
             @if ($user->phone == null)

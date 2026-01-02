@@ -116,7 +116,12 @@
                             <label for="province" class="bandeng-form-label pt-2">Provinsi</label>
                         </div>
                         <div class="col-md-8">
-                            <input type="text" class="form-control bandeng-form-control" id="province" name="province" required>
+                            <select class="form-select bandeng-form-control" id="province" name="province_id" required>
+                                <option value="" disabled selected>Pilih Provinsi</option>
+                                @foreach ($province as $provId => $provName)
+                                <option value="{{ $provId }}">{{ $provName }}</option>
+                                @endforeach
+                            </select>
                         </div>
                     </div>
 
@@ -125,7 +130,31 @@
                             <label for="city" class="bandeng-form-label pt-2">Kota</label>
                         </div>
                         <div class="col-md-8">
-                            <input type="text" class="form-control bandeng-form-control" id="city" name="city" required>
+                            <select class="form-select bandeng-form-control" id="city" name="city_id" required>
+                                <option value="">Pilih Kota</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="district" class="bandeng-form-label pt-2">Kecamatan</label>
+                        </div>
+                        <div class="col-md-8">
+                            <select class="form-select bandeng-form-control" id="district" name="district_id" required>
+                                <option value="">Pilih Kecamatan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="subdistrict" class="bandeng-form-label pt-2">Desa</label>
+                        </div>
+                        <div class="col-md-8">
+                            <select class="form-select bandeng-form-control" id="subdistrict" name="subdistrict_id" required>
+                                <option value="">Pilih Desa</option>
+                            </select>
                         </div>
                     </div>
 
@@ -134,7 +163,7 @@
                             <label for="postal_code" class="bandeng-form-label pt-2">Kode Pos</label>
                         </div>
                         <div class="col-md-8">
-                            <input type="text" class="form-control bandeng-form-control" id="postal_code" name="postal_code" required>
+                            <input readonly type="text" class="form-control bandeng-form-control" id="postal_code" name="postal_code" required>
                         </div>
                     </div>
 
@@ -208,16 +237,42 @@
                             <label for="province" class="bandeng-form-label pt-2">Provinsi</label>
                         </div>
                         <div class="col-md-8">
-                            <input type="text" class="form-control bandeng-form-control" id="editProvince" name="province" required>
+                            <select class="form-select bandeng-form-control" name="province_id" id="editProvince">
+                                <option value="">Pilih Provinsi</option>
+                            </select>
                         </div>
                     </div>
 
                     <div class="row mb-3">
                         <div class="col-md-4">
-                            <label for="city" class="bandeng-form-label pt-2">Kota</label>
+                            <label for="city" class="bandeng-form-label pt-2">Kota/Kabupaten</label>
                         </div>
                         <div class="col-md-8">
-                            <input type="text" class="form-control bandeng-form-control" id="editCity" name="city" required>
+                            <select id="editCity" name="city_id" class="form-select bandeng-form-control" required>
+                                <option value="">Pilih Kota/Kabupaten</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="district" class="bandeng-form-label pt-2">Kecamatan</label>
+                        </div>
+                        <div class="col-md-8">
+                            <select id="editDistrict" name="district_id" class="form-select bandeng-form-control" required>
+                                <option value="">Pilih Kecamatan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="subdistrict" class="bandeng-form-label pt-2">Desa</label>
+                        </div>
+                        <div class="col-md-8">
+                            <select id="editSubdistrict" name="subdistrict_id" class="form-select bandeng-form-control" required>
+                                <option value="">Pilih Desa</option>
+                            </select>
                         </div>
                     </div>
 
@@ -226,7 +281,7 @@
                             <label for="postal_code" class="bandeng-form-label pt-2">Kode Pos</label>
                         </div>
                         <div class="col-md-8">
-                            <input type="text" class="form-control bandeng-form-control" id="editPostalCode" name="postal_code" required>
+                            <input readonly type="text" class="form-control bandeng-form-control" id="editPostalCode" name="postal_code" required>
                         </div>
                     </div>
 
@@ -238,6 +293,12 @@
                             <textarea class="form-control bandeng-form-control" id="editAddress" name="address" rows="3" required></textarea>
                         </div>
                     </div>
+
+                    <input type="hidden" name="province">
+                    <input type="hidden" name="city">
+                    <input type="hidden" name="district">
+                    <input type="hidden" name="subdistrict">
+
                 </div>
 
                 <div class="modal-footer bandeng-modal-footer">
@@ -403,29 +464,152 @@
 <!-- for parsing id address by user id -->
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        function fillEditDropdown(id, data, placeholder, selectedId) {
+            const select = document.getElementById(id);
+            select.innerHTML = `<option value="">${placeholder}</option>`;
+            select.disabled = false;
+
+            Object.entries(data).forEach(([key, value]) => {
+                const selected = key == selectedId ? 'selected' : '';
+                select.innerHTML += `<option value="${key}" ${selected}>${value}</option>`;
+            });
+        }
+
+        async function loadEditProvince(provinceId) {
+            const res = await fetch('/api/provinces');
+            const data = await res.json();
+            fillEditDropdown('editProvince', data, 'Pilih Provinsi', provinceId);
+        }
+
+        // Load data kota berdasarkan provinsi
+        async function loadEditCity(provinceId, cityId) {
+            const res = await fetch(`/api/cities/${provinceId}`);
+            const data = await res.json();
+            fillEditDropdown('editCity', data, 'Pilih Kota', cityId);
+        }
+
+        // Load data kecamatan berdasarkan kota
+        async function loadEditDistrict(cityId, districtId) {
+            const res = await fetch(`/api/districts/${cityId}`);
+            const data = await res.json();
+            fillEditDropdown('editDistrict', data, 'Pilih Kecamatan', districtId);
+        }
+
+        // Load data desa berdasarkan kecamatan
+        async function loadEditSubdistrict(districtId, subdistrictId) {
+            const res = await fetch(`/api/subdistricts/${districtId}`);
+            const data = await res.json();
+            fillEditDropdown('editSubdistrict', data, 'Pilih Desa', subdistrictId);
+        }
+
         const editAddressModal = document.getElementById('editAddressModal');
         editAddressModal.addEventListener('show.bs.modal', function(event) {
-            const button = event.relatedTarget;
-            const addressId = button.getAttribute('data-id');
-            const label = button.getAttribute('data-label');
-            const name = button.getAttribute('data-name');
-            const phone = button.getAttribute('data-phone');
-            const address = button.getAttribute('data-address');
-            const city = button.getAttribute('data-city');
-            const province = button.getAttribute('data-province');
-            const postal = button.getAttribute('data-postal');
+            const btn = event.relatedTarget;
+
+            const addressId = btn.dataset.id;
+            const provinceId = btn.dataset.province_id;
+            const cityId = btn.dataset.city_id;
+            const districtId = btn.dataset.district_id;
+            const subdistrictId = btn.dataset.subdistrict_id;
 
             const form = document.getElementById('editAddressForm');
-            // Ganti action form secara dinamis
             form.action = `/address/${addressId}`;
 
-            document.getElementById('editLabel').value = label;
-            document.getElementById('editRecipientName').value = name;
-            document.getElementById('editPhone').value = phone;
-            document.getElementById('editAddress').value = address;
-            document.getElementById('editCity').value = city;
-            document.getElementById('editProvince').value = province;
-            document.getElementById('editPostalCode').value = postal;
+            // Isi field text biasa
+            document.getElementById('editLabel').value = btn.dataset.label;
+            document.getElementById('editRecipientName').value = btn.dataset.name;
+            document.getElementById('editPhone').value = btn.dataset.phone;
+            document.getElementById('editAddress').value = btn.dataset.address;
+            document.getElementById('editPostalCode').value = btn.dataset.postal;
+
+            // Load dropdown secara cascade dengan data yang sudah ada
+            loadEditProvince(provinceId).then(() => {
+                if (provinceId) {
+                    return loadEditCity(provinceId, cityId);
+                }
+            }).then(() => {
+                if (cityId) {
+                    return loadEditDistrict(cityId, districtId);
+                }
+            }).then(() => {
+                if (districtId) {
+                    return loadEditSubdistrict(districtId, subdistrictId);
+                }
+            });
+        });
+
+        // Event listener untuk perubahan dropdown Province
+        document.getElementById('editProvince').addEventListener('change', function() {
+            const provinceId = this.value;
+            const provinceText = this.options[this.selectedIndex].text;
+
+            // Update hidden input
+            document.querySelector('#editAddressForm input[name="province"]').value = provinceText;
+
+            // Reset dropdown berikutnya
+            document.getElementById('editCity').innerHTML = '<option value="">Pilih Kota/Kabupaten</option>';
+            document.getElementById('editDistrict').innerHTML = '<option value="">Pilih Kecamatan</option>';
+            document.getElementById('editSubdistrict').innerHTML = '<option value="">Pilih Desa</option>';
+            document.getElementById('editPostalCode').value = '';
+
+            if (provinceId) {
+                loadEditCity(provinceId, '');
+            }
+        });
+
+        // Event listener untuk perubahan dropdown City
+        document.getElementById('editCity').addEventListener('change', function() {
+            const cityId = this.value;
+            const cityText = this.options[this.selectedIndex].text;
+
+            // Update hidden input
+            document.querySelector('#editAddressForm input[name="city"]').value = cityText;
+
+            // Reset dropdown berikutnya
+            document.getElementById('editDistrict').innerHTML = '<option value="">Pilih Kecamatan</option>';
+            document.getElementById('editSubdistrict').innerHTML = '<option value="">Pilih Desa</option>';
+            document.getElementById('editPostalCode').value = '';
+
+            if (cityId) {
+                loadEditDistrict(cityId, '');
+            }
+        });
+
+        // Event listener untuk perubahan dropdown District
+        document.getElementById('editDistrict').addEventListener('change', function() {
+            const districtId = this.value;
+            const districtText = this.options[this.selectedIndex].text;
+
+            // Update hidden input
+            document.querySelector('#editAddressForm input[name="district"]').value = districtText;
+
+            // Reset dropdown berikutnya
+            document.getElementById('editSubdistrict').innerHTML = '<option value="">Pilih Desa</option>';
+            document.getElementById('editPostalCode').value = '';
+
+            if (districtId) {
+                loadEditSubdistrict(districtId, '');
+            }
+        });
+
+        // Event listener untuk perubahan dropdown Subdistrict
+        document.getElementById('editSubdistrict').addEventListener('change', function() {
+            const subdistrictId = this.value;
+            const subdistrictText = this.options[this.selectedIndex].text;
+
+            // Update hidden input
+            document.querySelector('#editAddressForm input[name="subdistrict"]').value = subdistrictText;
+
+            // Reset kode pos
+            document.getElementById('editPostalCode').value = '';
+
+            if (subdistrictId) {
+                fetch(`/api/postal-code/${subdistrictId}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        document.getElementById('editPostalCode').value = data.postal_code ?? '';
+                    });
+            }
         });
 
         const delAddressModal = document.getElementById('delAddressModal');
@@ -473,6 +657,56 @@
 
             form.action = `/user/profile/update-phone/${userId}`;
         });
+
+        //for add address
+        function resetDropdown(id, text) {
+            const select = document.getElementById(id);
+            select.innerHTML = `<option value="">${text}</option>`;
+            select.disabled = true;
+        }
+
+        document.getElementById('province').addEventListener('change', function() {
+            fetch(`/api/cities/${this.value}`)
+                .then(res => res.json())
+                .then(data => fillDropdown('city', data, 'Pilih Kota'));
+        });
+
+        document.getElementById('city').addEventListener('change', function() {
+            fetch(`/api/districts/${this.value}`)
+                .then(res => res.json())
+                .then(data => fillDropdown('district', data, 'Pilih Kecamatan'));
+        });
+
+        document.getElementById('district').addEventListener('change', function() {
+            fetch(`/api/subdistricts/${this.value}`)
+                .then(res => res.json())
+                .then(data => fillDropdown('subdistrict', data, 'Pilih Desa'));
+        });
+
+        document.getElementById('subdistrict').addEventListener('change', function() {
+            const subdistrictId = this.value;
+
+            if (!subdistrictId) {
+                document.getElementById('postal_code').value = '';
+                return;
+            }
+
+            fetch(`/api/postal-code/${subdistrictId}`)
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById('postal_code').value = data.postal_code ?? '';
+                });
+        });
+
+        function fillDropdown(id, data, placeholder) {
+            const select = document.getElementById(id);
+            select.innerHTML = `<option value="">${placeholder}</option>`;
+            select.disabled = false;
+
+            Object.entries(data).forEach(([key, value]) => {
+                select.innerHTML += `<option value="${key}">${value}</option>`;
+            });
+        }
     });
 </script>
 

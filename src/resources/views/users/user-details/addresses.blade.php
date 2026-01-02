@@ -11,8 +11,8 @@
     <div class="card bandeng-address-card mb-3 p-3">
         <div class="card-body p-0">
             <h5 class="bandeng-address-name mb-1">{{ $address->recipient_name }} <span class="badge bandeng-address-badge">{{ $address->label }}</span></h5>
-            <p class="bandeng-address-text mb-1">{{ $address->address }}, {{ $address->city }}, {{ $address->province }}, {{ $address->postal_code }}</p>
-            <p class="bandeng-address-text mb-2">Telepon: **{{ $address->phone }}**</p>
+            <p class="bandeng-address-text mb-1">{{ $address->address }}, {{ $address->subdistrict }}, {{ $address->district }}, {{ $address->city }}, {{ $address->province }}, {{ $address->postal_code }}</p>
+            <p class="bandeng-address-text mb-2 text-bold">Telepon: {{ $address->phone }}</p>
             <div class="d-flex justify-content-end">
                 <button
                     class="btn bandeng-btn-secondary btn-sm me-2"
@@ -22,10 +22,18 @@
                     data-label="{{ $address->label }}"
                     data-name="{{ $address->recipient_name }}"
                     data-phone="{{ $address->phone }}"
-                    data-city="{{ $address->city }}"
+                    data-address="{{ $address->address }}"
+                    data-province_id="{{ $address->province_id }}"
                     data-province="{{ $address->province }}"
+                    data-city_id="{{ $address->city_id }}"
+                    data-city="{{ $address->city }}"
+                    data-district_id="{{ $address->district_id }}"
+                    data-district="{{ $address->district }}"
+                    data-subdistrict_id="{{ $address->subdistrict_id }}"
+                    data-subdistrict="{{ $address->subdistrict }}"
+
                     data-postal="{{ $address->postal_code }}"
-                    data-address="{{ $address->address }}">
+                    >
                     Ubah
                 </button>
                 <button class=" btn bandeng-btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#delAddressModal" data-id="{{ $address->id }}">Hapus</button>
