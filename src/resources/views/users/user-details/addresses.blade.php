@@ -10,10 +10,21 @@
     @foreach ($addresses as $address)
     <div class="card bandeng-address-card mb-3 p-3">
         <div class="card-body p-0">
-            <h5 class="bandeng-address-name mb-1">{{ $address->recipient_name }} <span class="badge bandeng-address-badge">{{ $address->label }}</span></h5>
+            <h5 class="bandeng-address-name mb-1">{{ $address->recipient_name }}
+                <span class="badge bandeng-address-badge">{{ $address->label }}</span>
+                @if ($address->is_default == 1)
+                <span class="badge bandeng-address-badge">Utama</span>
+                @endif
+            </h5>
             <p class="bandeng-address-text mb-1">{{ $address->address }}, {{ $address->subdistrict }}, {{ $address->district }}, {{ $address->city }}, {{ $address->province }}, {{ $address->postal_code }}</p>
             <p class="bandeng-address-text mb-2 text-bold">Telepon: {{ $address->phone }}</p>
             <div class="d-flex justify-content-end">
+                @if ($address->is_default != 1)
+                <button class="btn bandeng-btn-secondary btn-sm me-2">
+                    Atur sebagai Utama
+                </button>
+                @endif
+
                 <button
                     class="btn bandeng-btn-secondary btn-sm me-2"
                     data-bs-toggle="modal"
@@ -32,8 +43,7 @@
                     data-subdistrict_id="{{ $address->subdistrict_id }}"
                     data-subdistrict="{{ $address->subdistrict }}"
 
-                    data-postal="{{ $address->postal_code }}"
-                    >
+                    data-postal="{{ $address->postal_code }}">
                     Ubah
                 </button>
                 <button class=" btn bandeng-btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#delAddressModal" data-id="{{ $address->id }}">Hapus</button>

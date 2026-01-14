@@ -10,24 +10,49 @@ use App\Models\UserAddresses;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
 
 class CheckoutController extends Controller
 {
     public function show()
     {
-
         $cartItems = session('checkout_items', collect());
 
         if ($cartItems->isEmpty()) {
             return redirect()->route('cart.index')->with('error', 'Keranjang kosong atau tidak ada item yang dipilih.');
         }
 
-        return view('checkout.show', compact('cartItems'));
+        return view('checkout.show', compact(
+            'cartItems',
+            'ongkir'
+        ));
     }
 
     public function checkout(Request $request)
     {
         $user_id = auth()->user()->id;
+        $getDefaultAddress = UserAddresses::where('user_id', $user_id)
+            ->where('is_default', 1)
+            ->firstOrFail();
+
+        $defaultAddressId = $getDefaultAddress->id;
+
+        $defaultAddress = $getDefaultAddress->recipient_name . ' - ' .
+            $getDefaultAddress->address . ', ' .
+            $getDefaultAddress->subdistrict . ', ' .
+            $getDefaultAddress->district . ', ' .
+            $getDefaultAddress->city . ', ' .
+            $getDefaultAddress->province . ', ' .
+            $getDefaultAddress->postal_code;
+
+        $calculateShipping = $this->calculateShipping($getDefaultAddress->postal_code);
+        $ongkir = collect($calculateShipping)
+            ->filter(fn($item) => !empty($item['etd']) && $item['etd'] !== '-')
+            ->sortBy('cost')
+            ->values()
+            ->first();
+
         $addresses = UserAddresses::where('user_id', $user_id)
             ->orderBy('id', 'desc')
             ->get();
@@ -52,13 +77,101 @@ class CheckoutController extends Controller
             'items',
             'total',
             'addresses',
+            'defaultAddress',
+            'defaultAddressId',
+            'ongkir',
             'products'
         ));
+    }
+
+    public function calculateShipping($destination_postal_code)
+    {
+        $originPostalCode = 50174;
+
+        $response = Http::asForm()
+            ->withHeaders([
+                'key' => 'P4DXvrI1ac5fee8621e7ebd3rhI3qbd6',
+            ])
+            ->post('https://rajaongkir.komerce.id/api/v1/calculate/domestic-cost', [
+                'origin'        => $originPostalCode,
+                'destination'   => $destination_postal_code,
+                'weight'        => 1000,
+                'courier'       => 'jne',
+                // 'courier'       => 'jne:sicepat:sap:jnt:ninja:tiki:anteraja:pos:wahana',
+                'price'         => 'lowest',
+            ]);
+
+        if ($response->failed()) {
+            return response()->json([
+                'message' => 'Gagal menghitung ongkir'
+            ], 500);
+        }
+
+        return $response['data'];
+    }
+
+
+    public function getShippingCost(Request $request)
+    {
+        try {
+
+            $request->validate([
+                'address_id' => 'required|exists:user_addresses,id',
+            ]);
+
+            $address = UserAddresses::findOrFail($request->address_id);
+            $postalCode = $address->postal_code;
+
+            $cacheKey = "shipping_cost_postal_{$postalCode}";
+
+            $ongkir = Cache::remember($cacheKey, now()->addHours(6), function () use ($postalCode) {
+
+                $getOngkir = $this->calculateShipping($postalCode);
+
+                return collect($getOngkir)
+                    ->filter(fn($item) => !empty($item['etd']) && $item['etd'] !== '-')
+                    ->sortBy('cost')
+                    ->take(4)
+                    ->values()
+                    ->first();
+            });
+
+            return response()->json([
+                'ongkir' => $ongkir,
+                'formatted_cost' => number_format($ongkir['cost'], 0, ',', '.'),
+            ]);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'message' => 'Gagal menghitung ongkir',
+                'error' => $e->getMessage(),
+            ], 500);
+        }
     }
 
     public function buyNow(Request $request)
     {
         $user_id = auth()->user()->id;
+        $getDefaultAddress = UserAddresses::where('user_id', $user_id)
+            ->where('is_default', 1)
+            ->firstOrFail();
+
+        $defaultAddressId = $getDefaultAddress->id;
+
+        $defaultAddress = $getDefaultAddress->recipient_name . ' - ' .
+            $getDefaultAddress->address . ', ' .
+            $getDefaultAddress->subdistrict . ', ' .
+            $getDefaultAddress->district . ', ' .
+            $getDefaultAddress->city . ', ' .
+            $getDefaultAddress->province . ', ' .
+            $getDefaultAddress->postal_code;
+
+        $calculateShipping = $this->calculateShipping($getDefaultAddress->postal_code);
+        $ongkir = collect($calculateShipping)
+            ->filter(fn($item) => !empty($item['etd']) && $item['etd'] !== '-')
+            ->sortBy('cost')
+            ->values()
+            ->first();
+
         $addresses = UserAddresses::where('user_id', $user_id)
             ->orderBy('id', 'desc')
             ->get();
@@ -79,6 +192,9 @@ class CheckoutController extends Controller
             'items',
             'total',
             'addresses',
+            'defaultAddress',
+            'defaultAddressId',
+            'ongkir',
             'products'
         ));
     }
@@ -100,6 +216,8 @@ class CheckoutController extends Controller
                 'payment_status' => 'unpaid',
                 'shipping_address_id' => $request->input('shipping_address_id'),
                 'notes' => $request->input('notes') ?? '-',
+                'cost_delivery' => $request->input('shipping_cost'),
+                'subtotal_products' => $request->input('subtotal_products'),
             ]);
 
             // 2️⃣ Decode data produk & item

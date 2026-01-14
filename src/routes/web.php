@@ -97,6 +97,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/show',  'show')->name('show');
         Route::post('/buyNow',  'buyNow')->name('buyNow');
         Route::post('/confirm',  'confirm')->name('confirm');
+        Route::post('/shipping-cost', 'getShippingCost')->name('shippingCost');
     });
 });
 
