@@ -25,12 +25,18 @@ class OrderController extends Controller
 
     public function show($orderId)
     {
-        $ongkir = 15000;
+        // $ongkir = 15000;
         $orderData = Orders::with('orderItems.product')->where('id', $orderId)->where('user_id', auth()->id())->firstOrFail();
+        // dd($orderData->cost_delivery);
 
         $address = UserAddresses::where('id', $orderData->shipping_address_id)->first();
-        $addressLine = $address->address . ', ' . $address->city . ', ' . $address->province . ', ' . $address->postal_code;
-
+        $addressLine = $address->recipient_name . ' - ' .
+            $address->address . ', ' .
+            $address->subdistrict . ', ' .
+            $address->district . ', ' .
+            $address->city . ', ' .
+            $address->province . ', ' .
+            $address->postal_code;
         $items = OrderItems::where('order_id', $orderId)->get();
 
         $productIds = collect($items)->pluck('product_id')->toArray();
@@ -41,25 +47,9 @@ class OrderController extends Controller
             })
             ->values();
 
-        $subtotal = $items->sum(fn($item) => $item->subtotal);
-
-        $total = $subtotal + $ongkir;
-
-        $notes = $orderData->notes;
-
-        $order = [
-            'id' => $orderData->id,
-            'date' => $orderData->created_at,
-            'status' => $orderData->status,
-            'shipping_address' => $addressLine
-        ];
-
         return view('orders.orderDetails', compact(
-            'order',
+            'orderData',
             'items',
-            'subtotal',
-            'total',
-            'notes',
             'addressLine',
             'products'
         ));

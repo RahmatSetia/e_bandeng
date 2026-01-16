@@ -5,12 +5,12 @@
     <div class="row justify-content-center">
         <div class="d-flex justify-content-between align-items-end mb-4 border-bottom pb-3">
             <div>
-                <h1 class="fw-light mb-0">Transaksi #{{ $order['id'] }}</h1>
-                <p class="text-muted mb-0 small">Tanggal Pesan: {{ $order['date'] }}</p>
+                <h1 class="fw-light mb-0">Transaksi #{{ $orderData->id }}</h1>
+                <p class="text-muted mb-0 small">Tanggal Pesan: {{ $orderData->created_at }}</p>
             </div>
             <div class="text-end">
                 <span class="badge rounded p-2 fw-bold fs-6 status-badge" style="background-color: #C75B7A; color: white;">
-                    {{ $order['status'] }}
+                    {{ $orderData->status }}
                 </span>
             </div>
         </div>
@@ -20,7 +20,7 @@
                 <h2 class="bandeng-checkout-title mb-4"><i class="fas fa-truck me-2"></i> Alamat pengiriman</h2>
                 <div class="row">
                     <div class="col">
-                        <p>{{$order['shipping_address']}}</p>
+                        <p>{{$addressLine}}</p>
                     </div>
                 </div>
             </div>
@@ -57,13 +57,14 @@
                 <h2 class="bandeng-checkout-title mb-4"><i class="fas fa-receipt me-2"></i> Ringkasan Pesanan</h2>
 
                 <div class="bandeng-summary-cost">
+
                     <div class="d-flex justify-content-between mb-2">
                         <span class="bandeng-cost-label">Subtotal Produk</span>
-                        <span class="bandeng-cost-value">Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
+                        <span class="bandeng-cost-value">Rp {{ number_format($orderData->subtotal_products, 0, ',', '.') }}</span>
                     </div>
                     <div class="d-flex justify-content-between mb-2">
                         <span class="bandeng-cost-label">Biaya Pengiriman</span>
-                        <span class="bandeng-cost-value">Rp 15.000</span>
+                        <span id="shipping-cost">Rp {{ number_format($orderData->cost_delivery, 0, ',', '.') }}</span>
                     </div>
                 </div>
 
@@ -78,13 +79,13 @@
 
                 <div>
                     <label for="notes" class="bandeng-form-label">Catatan untuk Penjual</label>
-                    <textarea class="form-control bandeng-form-control" id="notes" name="notes" rows="2">{{ $notes }}</textarea>
+                    <textarea class="form-control bandeng-form-control" id="notes" name="notes" rows="2">{{ $orderData->notes }}</textarea>
                 </div>
 
                 <div class="bandeng-summary-total pt-3 mt-3">
                     <div class="d-flex justify-content-between">
                         <h4 class="bandeng-total-label-final">Total Bayar</h4>
-                        <h4 class="bandeng-total-price-final">Rp {{ number_format($total, 0, ',', '.') }}</h4>
+                        <h4 class="bandeng-total-price-final">Rp {{ number_format($orderData->total_price, 0, ',', '.') }}</h4>
                     </div>
                 </div>
             </div>

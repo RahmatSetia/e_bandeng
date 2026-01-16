@@ -219,7 +219,7 @@ main {
 .product-price {
     font-size: 1.5rem;
     font-weight: 700;
-    color: #4CAF50;
+    color: #e6ffed;
     /* Warna hijau untuk harga agar menonjol */
 }
 
@@ -285,7 +285,7 @@ main {
 .product-price-detail {
     font-size: 2rem;
     font-weight: 800;
-    color: #4CAF50;
+    color: #e6ffed;
     /* Warna hijau menonjol untuk harga */
 }
 
