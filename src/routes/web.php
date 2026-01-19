@@ -134,7 +134,9 @@ Route::middleware(['auth', 'admin'])
     ->name('admin.')
     ->controller(DashboardController::class)
     ->group(function () {
+        Route::get('/all-orders', 'allOrders')->name('allOrders');
         Route::get('/dashboard', 'index')->name('dashboard');
+        Route::post('/add-category', 'addCategory')->name('addCategory');
     });
 
 // ---- Superadmin Only ----

@@ -36,7 +36,7 @@
                             alt="{{ $product->name }}">
                     </div>
 
-                    <div class="flex-grow-1">
+                    <div class="grow">
                         <p class="bandeng-cart-product-name mb-0">{{ $product->name }}</p>
                     </div>
 

@@ -67,6 +67,7 @@
                                 <tr>
                                     <th>ID</th>
                                     <th>Pelanggan</th>
+                                    <th>Jumlah Pesan</th>
                                     <th>Total</th>
                                     <th>Status</th>
                                     <th>Aksi</th>
@@ -77,6 +78,7 @@
                                 <tr>
                                     <td>#ORD00{{ $order->id }}</td>
                                     <td>{{ $order->user->full_name }}</td>
+                                    <td>{{ $order->orderItems->count() }}</td>
                                     <td>Rp {{ number_format($order->total_price, 0, ',', '.') }}</td>
                                     <td>
                                         @switch($order->payment_status)
@@ -93,27 +95,12 @@
                                     <td><a href="#" class="btn btn-sm btn-outline-secondary">Detail</a></td>
                                 </tr>
                                 @endforeach
-
-                                <tr>
-                                    <td>#ORD002</td>
-                                    <td>Siti Rahayu</td>
-                                    <td>Rp 125.000</td>
-                                    <td><span class="badge text-bg-success">Selesai</span></td>
-                                    <td><a href="#" class="btn btn-sm btn-outline-secondary">Detail</a></td>
-                                </tr>
-                                <tr>
-                                    <td>#ORD003</td>
-                                    <td>Ahmad Faisal</td>
-                                    <td>Rp 80.000</td>
-                                    <td><span class="badge text-bg-info">Dikirim</span></td>
-                                    <td><a href="#" class="btn btn-sm btn-outline-secondary">Detail</a></td>
-                                </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
                 <div class="card-footer text-center">
-                    <a href="" class="text-custom text-decoration-none fw-bold">Lihat Semua Pesanan <i class="bi bi-arrow-right"></i></a>
+                    <a href="{{ route('admin.allOrders') }}" class="text-custom text-decoration-none fw-bold">Lihat Semua Pesanan <i class="bi bi-arrow-right"></i></a>
                 </div>
             </div>
         </div>
@@ -150,11 +137,45 @@
                 </div>
             </div>
 
+            <div class="card border-0 shadow-sm rounded-3 mb-4">
+                <div class="card-header bg-white fw-bold">Data Kategori</div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nama Kategori</th>
+                                    <th>Deskripsi</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($categories as $category)
+                                <tr>
+                                    <td>#CAT00{{ $category->id }}</td>
+                                    <td>{{ $category->name }}</td>
+                                    <td>{{ $category->description }}</td>
+                                    <td><a href="#" class="btn btn-sm btn-outline-secondary">Detail</a></td>
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer text-center">
+                    <a href="{{ route('products.index') }}" class="text-custom text-decoration-none fw-bold"></i></a>
+                </div>
+            </div>
+
             <div class="card border-0 shadow-sm rounded-3">
                 <div class="card-header bg-white fw-bold">Aksi Cepat Admin</div>
                 <div class="list-group list-group-flush">
                     <a href="#" class="list-group-item list-group-item-action">
                         <i class="bi bi-plus-circle me-2 text-custom"></i> Tambah Produk Baru
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+                        <i class="bi bi-plus-circle me-2 text-custom"></i> Tambah Kategori Baru
                     </a>
                     <a href="#" class="list-group-item list-group-item-action">
                         <i class="bi bi-truck me-2 text-custom"></i> Konfirmasi Pengiriman
@@ -166,6 +187,32 @@
                         <i class="bi bi-bell-fill me-2 text-danger"></i> Cek Komplain Pelanggan
                     </a>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- modal add category -->
+<div class="modal fade" id="addCategoryModal" tabindex="-1" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bandeng-modal-content">
+            <div class="modal-header bandeng-modal-header">
+                <h5 class="modal-title" id="addCategoryModalLabel">Tambah Kategori Baru</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body bandeng-modal-body">
+                <form id="addCategoryForm" method="POST" action="{{ route('admin.addCategory') }}">
+                    @csrf
+                    <div class="mb-3">
+                        <label for="categoryName" class="form-label">Nama Kategori</label>
+                        <input type="text" class="form-control" id="categoryName" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="categoryDescription" class="form-label">Deskripsi</label>
+                        <textarea class="form-control" id="categoryDescription" name="description"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </form>
             </div>
         </div>
     </div>
