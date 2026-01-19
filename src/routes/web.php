@@ -137,6 +137,9 @@ Route::middleware(['auth', 'admin'])
         Route::get('/all-orders', 'allOrders')->name('allOrders');
         Route::get('/dashboard', 'index')->name('dashboard');
         Route::post('/add-category', 'addCategory')->name('addCategory');
+        Route::post('/add-product-stock', 'addProductStock')->name('addProductStock');
+        Route::get('/delete-category/{id}', 'deleteCategory')->name('deleteCategory');
+        Route::get('/delete-product/{id}', 'deleteProduct')->name('deleteProduct');
     });
 
 // ---- Superadmin Only ----

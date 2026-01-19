@@ -19,7 +19,7 @@
                             <h4 class="fw-bold mb-0">Rp {{ number_format($amountOrders, 0, ',', '.') }}</h4>
                         </div>
                     </div>
-                    <small class="text-success fw-bold mt-2 d-block">+12.5% dari bulan lalu</small>
+                    <small class="fw-bold mt-2 d-block">+12.5% dari bulan lalu</small>
                 </div>
             </div>
         </div>
@@ -34,7 +34,7 @@
                             <h4 class="fw-bold mb-0">{{ $totalOrders }} Pesanan</h4>
                         </div>
                     </div>
-                    <small class="text-primary fw-bold mt-2 d-block">+5.2% dari bulan lalu</small>
+                    <small class="fw-bold mt-2 d-block">+5.2% dari bulan lalu</small>
                 </div>
             </div>
         </div>
@@ -49,7 +49,7 @@
                             <h4 class="fw-bold mb-0">{{ $productLowStock }} Produk</h4>
                         </div>
                     </div>
-                    <small class="text-danger fw-bold mt-2 d-block">Perlu diisi ulang segera!</small>
+                    <small class="fw-bold mt-2 d-block">Perlu diisi ulang segera!</small>
                 </div>
             </div>
         </div>
@@ -70,7 +70,7 @@
                                     <th>Jumlah Pesan</th>
                                     <th>Total</th>
                                     <th>Status</th>
-                                    <th>Aksi</th>
+                                    <!-- <th>Aksi</th> -->
                                 </tr>
                             </thead>
                             <tbody>
@@ -92,7 +92,7 @@
                                         <span class="badge text-bg-success">Selesai</span>
                                         @endswitch
                                     </td>
-                                    <td><a href="#" class="btn btn-sm btn-outline-secondary">Detail</a></td>
+                                    <!-- <td><a href="#" class="btn btn-sm btn-outline-secondary">Detail</a></td> -->
                                 </tr>
                                 @endforeach
                             </tbody>
@@ -100,7 +100,7 @@
                     </div>
                 </div>
                 <div class="card-footer text-center">
-                    <a href="{{ route('admin.allOrders') }}" class="text-custom text-decoration-none fw-bold">Lihat Semua Pesanan <i class="bi bi-arrow-right"></i></a>
+                    <a href="{{ route('admin.allOrders') }}" class="text-white text-decoration-none fw-bold ">Lihat Semua Pesanan <i class="bi bi-arrow-right"></i></a>
                 </div>
             </div>
         </div>
@@ -125,7 +125,10 @@
                                     <td>#PROD00{{ $product->id }}</td>
                                     <td>{{ $product->name }}</td>
                                     <td>{{ $product->stock }}</td>
-                                    <td><a href="#" class="btn btn-sm btn-outline-secondary">Detail</a></td>
+                                    <td>
+                                        <a href="#" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#addProductStockModal">+</a>
+                                        <a href="{{ route('admin.deleteProduct', $product->id) }}" class="btn btn-sm btn-outline-secondary">Hapus</a>
+                                    </td>
                                 </tr>
                                 @endforeach
                             </tbody>
@@ -156,7 +159,9 @@
                                     <td>#CAT00{{ $category->id }}</td>
                                     <td>{{ $category->name }}</td>
                                     <td>{{ $category->description }}</td>
-                                    <td><a href="#" class="btn btn-sm btn-outline-secondary">Detail</a></td>
+                                    <td>
+                                        <a href="{{ route('admin.deleteCategory', $category->id) }}" class="btn btn-sm btn-outline-secondary">Hapus</a>
+                                    </td>
                                 </tr>
                                 @endforeach
                             </tbody>
@@ -171,13 +176,13 @@
             <div class="card border-0 shadow-sm rounded-3">
                 <div class="card-header bg-white fw-bold">Aksi Cepat Admin</div>
                 <div class="list-group list-group-flush">
-                    <a href="#" class="list-group-item list-group-item-action">
+                    <a class="list-group-item list-group-item-action" data-bs-toggle="modal" data-bs-target="#addProductModal">
                         <i class="bi bi-plus-circle me-2 text-custom"></i> Tambah Produk Baru
                     </a>
-                    <a href="#" class="list-group-item list-group-item-action" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
+                    <a class="list-group-item list-group-item-action" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
                         <i class="bi bi-plus-circle me-2 text-custom"></i> Tambah Kategori Baru
                     </a>
-                    <a href="#" class="list-group-item list-group-item-action">
+                    <!-- <a href="#" class="list-group-item list-group-item-action">
                         <i class="bi bi-truck me-2 text-custom"></i> Konfirmasi Pengiriman
                     </a>
                     <a href="#" class="list-group-item list-group-item-action">
@@ -185,7 +190,7 @@
                     </a>
                     <a href="#" class="list-group-item list-group-item-action text-danger">
                         <i class="bi bi-bell-fill me-2 text-danger"></i> Cek Komplain Pelanggan
-                    </a>
+                    </a> -->
                 </div>
             </div>
         </div>
@@ -214,6 +219,124 @@
                     <button type="submit" class="btn btn-primary">Simpan</button>
                 </form>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- modal add product-stock by id -->
+<div class="modal fade" id="addProductStockModal" tabindex="-1" aria-labelledby="addProductStockModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bandeng-modal-content">
+            <div class="modal-header bandeng-modal-header">
+                <h5 class="modal-title" id="addProductStockModalLabel">Tambah Stok Produk</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body bandeng-modal-body">
+                <form id="addProductStockForm" method="POST" action="{{ route('admin.addProductStock') }}">
+                    @csrf
+                    <div class="mb-3">
+                        <label for="productSelect" class="form-label">Pilih Produk</label>
+                        <select class="form-select" id="productSelect" name="product_id" required>
+                            <option value="" disabled selected>Pilih produk</option>
+                            @foreach ($products as $product)
+                            <option value="{{ $product->id }}">{{ $product->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="stockQuantity" class="form-label">Tambah Stok</label>
+                        <input type="number" class="form-control" id="stockQuantity" name="quantity" required min="1">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- modal add product -->
+<div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bandeng-modal-content">
+            <form method="POST" action="{{ route('admin.addProduct') }}" enctype="multipart/form-data">
+                @csrf
+                <div class="modal-header bandeng-modal-header">
+                    <h5 class="modal-title bandeng-modal-title" id="addProductModalLabel">
+                        <i class="fas fa-plus-circle me-1"></i> Produk Baru
+                    </h5>
+                    <button type="button" class="btn-close bandeng-btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body bandeng-modal-body">
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="name" class="bandeng-form-name pt-2">Kategori</label>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="form-floating">
+                                <select class="form-select" id="floatingSelect" name="category_id" required>
+                                    @foreach ($categories as $category)
+                                    <option value={{ $category->id }}>{{ $category->name }}</option>
+                                    @endforeach
+                                </select>
+                                <label for="floatingSelect">Pilih kategori</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="name" class="bandeng-form-name pt-2">Nama</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="text" class="form-control bandeng-form-control" id="name" name="name" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="description" class="bandeng-form-product-description pt-2">Deskripsi</label>
+                        </div>
+                        <div class="col-md-8">
+                            <textarea class="form-control bandeng-form-control" id="description" name="description" rows="3" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="price" class="bandeng-form-product-price pt-2">Harga</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="number" class="form-control bandeng-form-control" id="price" name="price" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="stock" class="bandeng-form-product-stock pt-2">Stok</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="number" class="form-control bandeng-form-control" id="stock" name="stock" required>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label for="image" class="bandeng-form-name pt-2">Gambar</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="file" class="form-control bandeng-form-control" id="image" name="image" accept="image/png" required>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer bandeng-modal-footer">
+                    <button type="button" class="btn bandeng-modal-btn-close" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-beli-sekarang">Simpan Produk</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>

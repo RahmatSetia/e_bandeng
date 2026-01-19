@@ -59,11 +59,11 @@
 <style>
     /* Menambahkan warna branding Anda */
     .text-custom {
-        color: #C75B7A !important;
+        color: #f7e4e9 !important;
     }
 
     .btn-custom {
-        background-color: #C75B7A;
+        background-color: #f7e4e9;
         color: white;
     }
 
