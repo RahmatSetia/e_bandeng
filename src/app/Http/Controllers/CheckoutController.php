@@ -236,8 +236,11 @@ class CheckoutController extends Controller
                     'price' => $price,
                     'subtotal' => $subtotal,
                 ]);
-            }
 
+                // Kurangi stok setiap produk
+                $product = Products::find($product['id']);
+                $product->update(['stock' => $product->stock - $quantity]);
+            }
             DB::commit();
 
             // 🔄 Redirect ke halaman sukses
