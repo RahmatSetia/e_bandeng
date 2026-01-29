@@ -39,8 +39,22 @@ services:
     networks:
       - laravel_net
 
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: ngrok
+    command: [ "http", "webserver:80" ]
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN}
+    ports:
+      - "4040:4040"
+    networks:
+      - laravel_net
+    depends_on:
+      - webserver
+
 networks:
   laravel_net:
+
 
 volumes:
   db_data:

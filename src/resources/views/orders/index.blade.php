@@ -25,11 +25,11 @@
                                     <span class="fw-bold me-3">Belanja</span>
                                     <span class="me-3">{{ $order->created_at->format('d M Y') }}</span>
                                     @if ($order->payment_status == 'unpaid')
-                                    <span class="badge bandeng-status-badge me-3">Belum Dibayar</span>
+                                    <span class="badge bandeng-status-badge-unpaid me-3">Belum Dibayar</span>
                                     @elseif ($order->payment_status == 'paid')
-                                    <span class="badge bandeng-status-badge me-3">Dibayar</span>
+                                    <span class="badge bandeng-status-badge-paid me-3">Dibayar</span>
                                     @elseif ($order->payment_status == 'refunded')
-                                    <span class="badge bandeng-status-badge me-3">Dikembalikan</span>
+                                    <span class="badge bandeng-status-badge-refunded me-3">Dikembalikan</span>
                                     @endif
                                     <span class="text-muted bandeng-order-id">{{ $order->id }}</span>
                                 </div>

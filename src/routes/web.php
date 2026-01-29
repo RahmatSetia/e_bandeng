@@ -18,6 +18,10 @@ Route::get('/', [HomeController::class, 'home'])->name('home');
 Route::get('/about', fn() => view('pages.about'))->name('about');
 Route::get('/contact', fn() => view('pages.contact'))->name('contact');
 
+// ========== PAYMENTS ==========
+// for webhook/payment gateway callback
+Route::post('/payment/callback', [OrderController::class, 'paymentCallback'])->name('payment.callback');
+
 // ============================
 // Guest Routes (Belum Login)
 // ============================
@@ -53,7 +57,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
     Route::get('/orders/success/{order}', [OrderController::class, 'success'])->name('orders.success');
     Route::get('/order/{order}', [OrderController::class, 'show'])->name('orders.show');
-
+    Route::get('/orders/{orderId}/payment-status', [OrderController::class, 'checkPaymentStatus'])->name('orders.payment.status');
 
     // ========== USER PROFILE ==========
     Route::prefix('user/profile')->name('user.')->controller(UserController::class)->group(function () {
@@ -65,6 +69,7 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/update-email/{id}', 'updateEmailByUserId')->name('updateEmail');
         Route::post('/update-phone/{id}', 'updatePhoneByUserId')->name('updatePhone');
         Route::post('/add-phone/{id}', 'addPhoneByUserId')->name('addPhone');
+        Route::post('/set-default-address/{address_id}', 'setDefaultAddress')->name('setDefaultAddress');
     });
 
     // fetch address

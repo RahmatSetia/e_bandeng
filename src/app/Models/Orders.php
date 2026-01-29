@@ -18,4 +18,8 @@ class Orders extends Model
     {
         return $this->hasMany(OrderItems::class, 'order_id', 'id');
     }
+
+    public function payment(){
+        return $this->hasOne(Payment::class, 'order_id', 'id');
+    }
 }

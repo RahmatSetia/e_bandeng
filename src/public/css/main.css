@@ -374,11 +374,27 @@ main {
 }
 
 /* Badge Status Selesai */
-.bandeng-status-badge {
+.bandeng-status-badge-paid {
     background-color: #e6ffed;
-    /* Latar belakang hijau lembut (Success) */
     color: #28a745;
-    /* Teks hijau gelap */
+    padding: 0.4em 0.8em;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.bandeng-status-badge-unpaid {
+    background-color: #e6ffed;
+    color: #dc3545;
+    padding: 0.4em 0.8em;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.bandeng-status-badge-refunded {
+    background-color: #e6ffed;
+    color: #ffc107;
     padding: 0.4em 0.8em;
     border-radius: 25px;
     font-weight: 600;
