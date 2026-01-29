@@ -3,7 +3,7 @@
 @section('content')
 <div class="container">
 
-    <h1 class="mb-4 fw-light">Dashboard Analitik Penjualan</h1>
+    <h1 class="mb-4" style="font-weight: bold; color: #feffffff;">Dashboard Analitik Penjualan</h1>
     <hr>
 
     <!-- pesanan terbaru -->

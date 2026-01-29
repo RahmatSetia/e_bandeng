@@ -12,14 +12,14 @@
                     </div>
                     <div class="col-md-6 product-details">
                         <h1 class="product-name">{{ $product->name }}</h1>
-                        <p class="product-category">Kategori: {{ $category}}</p>
+                        <p>Kategori: {{ $category}}</p>
 
                         <h2 class="product-price-detail mt-4">Rp {{ number_format($product->price, 0, ',', '.') }}</h2>
 
                         <div class="mt-4">
                             <div class="col" style="display: flex; justify-content: space-between; align-items: center;">
                                 <h5 class="fw-bold">Deskripsi</h5>
-                                <p class="product-stock">Stok : {{ $product->stock }}</p>
+                                <p style="color: #feffffff;">Stok tersisa : {{ $product->stock }}</p>
                             </div>
 
                             <p class="product-description">{{ $product->description }}</p>

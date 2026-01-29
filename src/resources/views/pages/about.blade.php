@@ -5,7 +5,7 @@
 <div class="container shadow-lg p-4 mt-4 rounded-4 frosted-detail-card">
     <div class="text-center mb-5">
         <h1 class="display-4 fw-bold mb-3">Bandeng Bu Darmono 🐟</h1>
-        <p class="lead text-muted">Mewariskan Cita Rasa Legendaris dari Semarang.</p>
+        <p>Mewariskan Cita Rasa Legendaris dari Semarang.</p>
     </div>
 
     <div class="row">

@@ -68,7 +68,7 @@ class CartController extends Controller
                 return response()->json([
                     'success' => false,
                     'quantity' => $item->quantity,
-                    'message' => 'Stok produk tidak mencukupi!'
+                    'message' => 'Stok produk tidak mencukupi!. Stock tersisa ' . $product->stock . ' unit'
                 ]);
             }
         } else {

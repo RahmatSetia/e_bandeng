@@ -3,7 +3,7 @@
 @section('content')
 
 <div class="container">
-    <h1 class="mb-4 fw-light">Semua Pesanan</h1>
+    <h1 class="mb-4" style="font-weight: bold; color: #feffffff;">Semua Pesanan</h1>
     <hr>
     <div class="col">
         <div class="card border-0 shadow-sm rounded-3">
@@ -54,9 +54,7 @@
                     </table>
                 </div>
             </div>
-            <div class="card-footer text-center">
-                <a href="" class="text-custom text-decoration-none fw-bold">Lihat Semua Pesanan <i class="bi bi-arrow-right"></i></a>
-            </div>
+            <div class="card-footer text-center"></div>
         </div>
     </div>
 </div>
