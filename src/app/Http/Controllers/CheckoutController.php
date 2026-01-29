@@ -32,9 +32,14 @@ class CheckoutController extends Controller
     public function checkout(Request $request)
     {
         $user_id = auth()->user()->id;
-        $getDefaultAddress = UserAddresses::where('user_id', $user_id)
-            ->where('is_default', 1)
-            ->firstOrFail();
+        $getModelAddress = UserAddresses::where('user_id', $user_id)
+            ->where('is_default', 1);
+
+        if (!$getModelAddress->exists()) {
+            return redirect()->back()->with('error', 'Alamat utama tidak ditemukan. Silakan atur alamat utama terlebih dahulu.');
+        }
+
+        $getDefaultAddress = $getModelAddress->first();
 
         $defaultAddressId = $getDefaultAddress->id;
 
@@ -151,9 +156,14 @@ class CheckoutController extends Controller
     public function buyNow(Request $request)
     {
         $user_id = auth()->user()->id;
-        $getDefaultAddress = UserAddresses::where('user_id', $user_id)
-            ->where('is_default', 1)
-            ->firstOrFail();
+        $getModelAddress = UserAddresses::where('user_id', $user_id)
+            ->where('is_default', 1);
+
+        if (!$getModelAddress->exists()) {
+            return redirect()->back()->with('error', 'Alamat utama tidak ditemukan. Silakan atur alamat utama terlebih dahulu.');
+        }
+
+        $getDefaultAddress = $getModelAddress->first();
 
         $defaultAddressId = $getDefaultAddress->id;
 
@@ -203,6 +213,7 @@ class CheckoutController extends Controller
     {
         // dd($request);
         $user = auth()->user();
+        $userId = $user->id;
 
         DB::beginTransaction();
         try {
@@ -241,6 +252,11 @@ class CheckoutController extends Controller
                 $product = Products::find($product['id']);
                 $product->update(['stock' => $product->stock - $quantity]);
             }
+
+            Cart::where('user_id', $userId)
+                ->whereIn('product_id', collect($items)->pluck('id'))
+                ->delete();
+
             DB::commit();
 
             // 🔄 Redirect ke halaman sukses

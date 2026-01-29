@@ -707,6 +707,34 @@
                 select.innerHTML += `<option value="${key}">${value}</option>`;
             });
         }
+
+        // set default address
+        document.querySelectorAll('.set-defaultAddress-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const addressId = this.dataset.id;
+
+                fetch(`/user/profile/set-default-address/${addressId}`, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "X-CSRF-TOKEN": document
+                                .querySelector('meta[name="csrf-token"]')
+                                .getAttribute('content')
+                        },
+                        body: JSON.stringify({
+                            id: addressId
+                        })
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success) {
+                            alert(data.message);
+                            location.reload(); // optional
+                        }
+                    })
+                    .catch(err => console.error(err));
+            });
+        });
     });
 </script>
 

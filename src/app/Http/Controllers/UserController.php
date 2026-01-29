@@ -11,9 +11,7 @@ use App\Models\User;
 use App\Models\UserAddresses as Address;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Validator;
-use League\CommonMark\Extension\CommonMark\Node\Inline\Code;
 
 class UserController extends Controller
 {
@@ -247,6 +245,30 @@ class UserController extends Controller
             $firstError = collect($e->errors())->flatten()->first();
             return redirect()->back()->with('error', $firstError);
         }
+    }
+
+    public function setDefaultAddress(Request $request)
+    {
+
+        $request->validate([
+            'id' => 'required|exists:user_addresses,id'
+        ]);
+
+        $userId = auth()->id();
+
+        // reset semua alamat user
+        Address::where('user_id', $userId)
+            ->update(['is_default' => 0]);
+
+        // set default yang dipilih
+        Address::where('id', $request->id)
+            ->where('user_id', $userId)
+            ->update(['is_default' => 1]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Alamat utama berhasil diubah'
+        ]);
     }
 
     public function getProvinces()

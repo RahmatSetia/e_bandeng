@@ -20,7 +20,9 @@
             <p class="bandeng-address-text mb-2 text-bold">Telepon: {{ $address->phone }}</p>
             <div class="d-flex justify-content-end">
                 @if ($address->is_default != 1)
-                <button class="btn bandeng-btn-secondary btn-sm me-2">
+                <button
+                    class="btn bandeng-btn-secondary btn-sm me-2 set-defaultAddress-btn"
+                    data-id="{{ $address->id }}">
                     Atur sebagai Utama
                 </button>
                 @endif

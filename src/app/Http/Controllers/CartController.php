@@ -6,7 +6,6 @@ use App\Models\Cart;
 use App\Models\Products;
 use App\Models\User;
 use App\Models\UserAddresses;
-use Illuminate\Http\Request;
 
 class CartController extends Controller
 {
@@ -134,6 +133,4 @@ class CartController extends Controller
         $user = User::find($userId);
         return view('cart.checkout', compact('addresses', 'user'));
     }
-
-    // public func
 }
