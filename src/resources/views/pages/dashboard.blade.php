@@ -126,7 +126,11 @@
                                     <td>{{ $product->name }}</td>
                                     <td>{{ $product->stock }}</td>
                                     <td>
-                                        <a href="#" class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#addProductStockModal">+</a>
+                                        <a href="#" class="btn btn-sm btn-outline-secondary btn-add-stock" 
+                                           data-id="{{ $product->id }}" 
+                                           data-name="{{ $product->name }}"
+                                           data-bs-toggle="modal" 
+                                           data-bs-target="#addProductStockModal">+</a>
                                         <a href="{{ route('admin.deleteProduct', $product->id) }}" class="btn btn-sm btn-outline-secondary">Hapus</a>
                                     </td>
                                 </tr>
@@ -235,13 +239,9 @@
                 <form id="addProductStockForm" method="POST" action="{{ route('admin.addProductStock') }}">
                     @csrf
                     <div class="mb-3">
-                        <label for="productSelect" class="form-label">Pilih Produk</label>
-                        <select class="form-select" id="productSelect" name="product_id" required>
-                            <option value="" disabled selected>Pilih produk</option>
-                            @foreach ($products as $product)
-                            <option value="{{ $product->id }}">{{ $product->name }}</option>
-                            @endforeach
-                        </select>
+                        <label for="stockProductName" class="form-label">Nama Produk</label>
+                        <input type="text" class="form-control" id="stockProductName" readonly>
+                        <input type="hidden" name="product_id" id="stockProductId">
                     </div>
                     <div class="mb-3">
                         <label for="stockQuantity" class="form-label">Tambah Stok</label>
@@ -340,5 +340,24 @@
         </div>
     </div>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Handle add stock modal data
+        const addStockButtons = document.querySelectorAll('.btn-add-stock');
+        const productIdInput = document.getElementById('stockProductId');
+        const productNameInput = document.getElementById('stockProductName');
+
+        addStockButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const id = this.getAttribute('data-id');
+                const name = this.getAttribute('data-name');
+                
+                if(productIdInput) productIdInput.value = id;
+                if(productNameInput) productNameInput.value = name;
+            });
+        });
+    });
+</script>
 
 @endsection
