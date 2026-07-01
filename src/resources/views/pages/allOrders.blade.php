@@ -21,7 +21,6 @@
                                 <th>Biaya Peniriman</th>
                                 <th>Tanggal Pesan</th>
                                 <th>Status</th>
-                                <th>Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -47,7 +46,6 @@
                                     <span class="badge text-bg-success">Selesai</span>
                                     @endswitch
                                 </td>
-                                <td><a href="#" class="btn btn-sm btn-outline-secondary">Detail</a></td>
                             </tr>
                             @endforeach
                         </tbody>

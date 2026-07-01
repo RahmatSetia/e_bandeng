@@ -14,7 +14,7 @@
 <!-- Produk -->
 <section id="produk" class="py-5">
     <div class="container text-center">
-        <h2 class="mb-4">Produk Unggulan</h2>
+        <h2 class="mb-4" style="color: #feffffff;">Produk Unggulan</h2>
         <div class="row g-4">
 
             @foreach ($displayProducts as $display)
