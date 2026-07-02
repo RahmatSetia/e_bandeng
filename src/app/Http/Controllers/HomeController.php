@@ -13,7 +13,10 @@ class HomeController extends Controller
         $homeProducts = HomeProducts::all();
 
         foreach ($homeProducts as $homeProduct) {
-            $displayProducts[] = Products::where('id', $homeProduct->product_id)->get();
+            $product = Products::find($homeProduct->product_id);
+            if ($product) {
+                $displayProducts[] = [$product];
+            }
         }
         return view('pages.home', compact('displayProducts', 'homeProducts'));
     }

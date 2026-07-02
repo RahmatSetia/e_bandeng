@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Categories;
+use App\Models\HomeProducts;
 use App\Models\Orders;
 use App\Models\Products;
 use Illuminate\Http\Request;
@@ -28,6 +29,7 @@ class DashboardController extends Controller
         $products = Products::all();
         $productLowStock = Products::where('stock', '<=', 5)->count();
         $categories = Categories::all();
+        $homeProductIds = HomeProducts::pluck('product_id')->toArray();
         // dd($categories);
         return view('pages.dashboard', compact(
             'amountOrders',
@@ -35,7 +37,8 @@ class DashboardController extends Controller
             'orders',
             'products',
             'categories',
-            'productLowStock'
+            'productLowStock',
+            'homeProductIds'
         ));
     }
 
@@ -93,6 +96,32 @@ class DashboardController extends Controller
             return redirect()->back()->with('success', 'Kategori berhasil dihapus!');
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'Gagal menghapus kategori: ' . $e->getMessage());
+        }
+    }
+
+    public function toggleHomeProduct(Request $request)
+    {
+        try {
+            $request->validate([
+                'product_id' => 'required|exists:products,id',
+                'is_featured' => 'required|boolean',
+            ]);
+
+            $productId = $request->product_id;
+            $isFeatured = $request->is_featured;
+
+            if ($isFeatured) {
+                HomeProducts::updateOrCreate(
+                    ['product_id' => $productId],
+                    ['caption' => 'Unggulan']
+                );
+                return response()->json(['success' => true, 'message' => 'Produk berhasil ditambahkan ke Unggulan.']);
+            } else {
+                HomeProducts::where('product_id', $productId)->delete();
+                return response()->json(['success' => true, 'message' => 'Produk berhasil dihapus dari Unggulan.']);
+            }
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Gagal mengubah status produk unggulan: ' . $e->getMessage()], 400);
         }
     }
 }

@@ -116,6 +116,7 @@
                                     <th>ID</th>
                                     <th>Nama Produk</th>
                                     <th>Stok</th>
+                                    <th>Tampil di Home</th>
                                     <th>Aksi</th>
                                 </tr>
                             </thead>
@@ -125,6 +126,13 @@
                                     <td>#PROD00{{ $product->id }}</td>
                                     <td>{{ $product->name }}</td>
                                     <td>{{ $product->stock }}</td>
+                                    <td>
+                                        <div class="form-check form-switch d-inline-block">
+                                            <input class="form-check-input toggle-home-product" type="checkbox" role="switch"
+                                                   data-id="{{ $product->id }}"
+                                                   {{ in_array($product->id, $homeProductIds) ? 'checked' : '' }}>
+                                        </div>
+                                    </td>
                                     <td>
                                         <a href="#" class="btn btn-sm btn-outline-secondary btn-add-stock" 
                                            data-id="{{ $product->id }}" 
@@ -355,6 +363,39 @@
                 
                 if(productIdInput) productIdInput.value = id;
                 if(productNameInput) productNameInput.value = name;
+            });
+        });
+
+        // Handle toggle home product (featured status)
+        const toggleHomeCheckboxes = document.querySelectorAll('.toggle-home-product');
+        toggleHomeCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const productId = this.getAttribute('data-id');
+                const isFeatured = this.checked ? 1 : 0;
+
+                fetch("{{ route('admin.toggleHomeProduct') }}", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-TOKEN": "{{ csrf_token() }}"
+                    },
+                    body: JSON.stringify({
+                        product_id: productId,
+                        is_featured: isFeatured
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (!data.success) {
+                        alert(data.message || 'Gagal memperbarui status produk unggulan');
+                        this.checked = !this.checked;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Terjadi kesalahan koneksi');
+                    this.checked = !this.checked;
+                });
             });
         });
     });
